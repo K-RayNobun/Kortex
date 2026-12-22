@@ -11,7 +11,7 @@ export const INTAKE_SCHEMA = {
     intention: { type: 'string', minLength: 8, description: 'ce que le client cherche réellement, en une phrase' },
     langue: { type: 'string', enum: ['français', 'pidgin', 'camfranglais', 'anglais', 'mixte'], description: 'langue dominante du message' },
     registre: { type: 'string', minLength: 3, description: 'ton du client : pressé, méfiant, curieux, familier, sec…' },
-    urgence: { enum: ['faible', 'normale', 'haute'], description: 'envie daboutir vite' },
+    urgence: { enum: ['faible', 'normale', 'haute'], description: 'hâte de conclure' },
     complexite: { type: 'number', description: '0 (demande simple) à 1 (situation embrouillée, plusieurs enjeux)' },
     domaines: { type: 'array', minItems: 1, description: 'sous-ensemble des domaines de mémoire utiles' },
     observation: { type: 'string', description: 'indice noté dans les mots du client, en une phrase' },

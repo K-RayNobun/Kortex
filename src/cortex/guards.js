@@ -1,0 +1,82 @@
+// Gardes du superviseur : vérifications déterministes, sans modèle.
+// Chaque garde reçoit la sortie de la zone et le contexte (artefacts amont, paramètres)
+// et retourne une liste de problèmes. Une liste vide = la sortie passe.
+
+const AI_PHRASES = [
+  'en tant qu’ia', 'en tant qu ia', 'en tant que ia', 'intelligence artificielle',
+  'je suis désolé', 'je suis un modèle', 'je ne peux pas',
+  'voici quelques', 'n’hésitez pas à', 'n\'hésitez pas à', 'voilà ce que je propose',
+  'en conclusion', 'néanmoins,', 'toutefois,', 'par ailleurs,', 'cela étant dit',
+  'je comprends votre', 'je comprends tout à fait',
+];
+
+/** Tous les textes d'une sortie structurée, à plat. */
+function stringsOf(value) {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(stringsOf);
+  if (value && typeof value === 'object') return Object.values(value).flatMap(stringsOf);
+  return [];
+}
+
+/** Montants en FCFA détectables dans un texte ("65 000 F", "65.000 FCFA", "65 000 francs"). */
+export function amountsIn(text) {
+  const found = [];
+  const regex = /(\d[\d\s\u00a0.]*)\s*(?:fcfa|francs?|cfa|f\b)/gi;
+  for (const match of String(text).matchAll(regex)) {
+    const digits = match[1].replace(/[^\d]/g, '');
+    if (digits.length >= 2) found.push(Number(digits));
+  }
+  return found;
+}
+
+export const GUARDS = {
+  /** Zone stratégie : le prix proposé ne descend jamais sous le prix plancher. */
+  prix_plancher: (output) => {
+    const { prix_propose, prix_plancher } = output ?? {};
+    if (typeof prix_propose === 'number' && typeof prix_plancher === 'number' && prix_propose < prix_plancher) {
+      return [`prix proposé (${prix_propose} F) sous le prix plancher (${prix_plancher} F)`];
+    }
+    return [];
+  },
+  /** Zone expression : aucun montant prononcé sous le plancher fixé par la stratégie. */
+  pas_sous_plancher: (output, { artifacts = {} } = {}) => {
+    const plan = artifacts.strategie;
+    if (!plan || typeof plan.prix_plancher !== 'number') return [];
+    const texte = stringsOf(output).join(' ');
+    const bas = amountsIn(texte).filter((amount) => amount < plan.prix_plancher);
+    return bas.length ? [`montant(s) prononcé(s) sous le plancher : ${bas.join(', ')} F (plancher ${plan.prix_plancher} F)`] : [];
+  },
+  /** Aucune tournure d'assistant virtuel dans ce qui est dit au client. */
+  sans_air_d_ia: (output) => {
+    const haystack = stringsOf(output).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const hits = AI_PHRASES.map((p) => p.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()).filter((p) => haystack.includes(p));
+    return hits.length ? [`tournure d’IA détectée : « ${hits.join(' », « ')} »`] : [];
+  },
+  /** Longueur maîtrisée : un vendeur de rue parle court. */
+  longueur_max: (output, { params = {} } = {}) => {
+    const max = params.max ?? 450;
+    const texte = stringsOf(output).join(' ');
+    return texte.length > max * 1.25 ? [`trop long (${texte.length} caractères, visé ${max})`] : [];
+  },
+  /** Si la stratégie dit "questionner/confirmer", la réplique doit contenir une question. */
+  question_si_demandee: (output, { artifacts = {} } = {}) => {
+    const plan = artifacts.strategie;
+    if (!plan || !['questionner', 'confirmer'].includes(plan.prochain_pas)) return [];
+    const texte = stringsOf(output).join(' ');
+    return /[?？]/.test(texte) ? [] : ['la stratégie demande une question, la réplique n’en contient pas'];
+  },
+  /** Les faits du catalogue ne sont pas inventés : un montant prononcé doit être un prix connu. */
+  montants_du_catalogue: (output, { params = {} } = {}) => {
+    const known = new Set((params.prixConnus ?? []).map(Number));
+    if (!known.size) return [];
+    const inconnus = amountsIn(stringsOf(output).join(' ')).filter((amount) => !known.has(amount));
+    return inconnus.length ? [`montant(s) hors catalogue et hors plan : ${inconnus.join(', ')} F`] : [];
+  },
+  /** Zone expression : ne pas dépasser le nombre de phrases prévu. */
+  phrases_max: (output, { params = {} } = {}) => {
+    const texte = stringsOf(output).join(' ');
+    const count = (texte.match(/[^.!?…]+[.!?…]/g) ?? []).length;
+    const max = params.max ?? 6;
+    return count > max ? [`${count} phrases (max. ${max})`] : [];
+  },
+};

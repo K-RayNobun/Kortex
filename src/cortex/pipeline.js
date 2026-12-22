@@ -22,7 +22,7 @@ export class Pipeline {
     return { brief, artifacts: picked, extra };
   }
 
-  async run({ brief, extras = {}, memory, intake, registry, gateway, supervisor, trace, userMessage }) {
+  async run({ brief, extras = {}, memory, intake, registry, gateway, supervisor, trace, userMessage, defaultBudgetTokens = 3000 }) {
     const artifacts = {};
     const steps = [];
     for (const zone of this.zones) {
@@ -31,7 +31,7 @@ export class Pipeline {
       let memorySelection = null;
       if (memory && zone.def.memory !== false) {
         const domainList = zone.def.memory?.domains ?? intake.domaines;
-        const budget = zone.def.memory?.budgetTokens ?? 3000;
+        const budget = zone.def.memory?.budgetTokens ?? defaultBudgetTokens;
         memorySelection = memory.select({
           query: `${userMessage}\n${intake.intention}\n${zone.def.memory?.boost ?? ''}`,
           domains: domainList,

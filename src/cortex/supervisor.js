@@ -35,7 +35,7 @@ export class Supervisor {
       }
       if (name === 'contrat') continue;
       try {
-        for (const message of guard(output, { artifacts, params: zone.def.guardParams?.[name] ?? {}, raw })) {
+        for (const message of guard(output, { artifacts, params: zone.guardParams?.[name] ?? {}, raw })) {
           issues.push({ source: name, message });
         }
       } catch (error) {

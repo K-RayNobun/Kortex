@@ -68,8 +68,10 @@ export const GUARDS = {
   /** Les faits du catalogue ne sont pas inventés : un montant prononcé doit être un prix connu. */
   montants_du_catalogue: (output, { params = {} } = {}) => {
     const known = new Set((params.prixConnus ?? []).map(Number));
-    if (!known.size) return [];
-    const inconnus = amountsIn(stringsOf(output).join(' ')).filter((amount) => !known.has(amount));
+    const fourchettes = (params.fourchettes ?? []).map(([b, h]) => [Number(b), Number(h)]);
+    if (!known.size && !fourchettes.length) return [];
+    const autorise = (amount) => known.has(amount) || fourchettes.some(([b, h]) => amount >= b && amount <= h);
+    const inconnus = amountsIn(stringsOf(output).join(' ')).filter((amount) => !autorise(amount));
     return inconnus.length ? [`montant(s) hors catalogue et hors plan : ${inconnus.join(', ')} F`] : [];
   },
   /** Zone expression : ne pas dépasser le nombre de phrases prévu. */

@@ -14,6 +14,7 @@ export class Zone {
     this.id = def.id;
     this.assets = assets;
     this.schema = assets.schema ?? null;
+    this.guardParams = { ...(def.guardParams ?? {}) }; // contextes des gardes (rempli par le rôle / Kortex)
     this.base = {
       identity: assets.system?.role ?? assets.system?.identity ?? def.identite,
       mission: assets.system?.mission ?? def.mission,

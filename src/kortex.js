@@ -63,7 +63,7 @@ export class Kortex {
     const reponse = this.role.replyFrom(artifacts);
     // 4. Mémoire : la conversation et la fiche client se mettent à jour.
     session.conversation.add('user', userMessage).add('assistant', reponse);
-    session.profile.update(artifacts.comprehension ?? artifacts[this.role.manifest.fiche?.zone ?? 'comprehension']);
+    session.profile.update(this.profileSheet(artifacts));
     return {
       reponse,
       session,
@@ -75,4 +75,16 @@ export class Kortex {
   }
 
   get ask() { return this.penser.bind(this); }
+
+  /** La fiche de compréhension alimente la mémoire client (mappage déclaré dans role.json → fiche). */
+  profileSheet(artifacts) {
+    const map = this.role.manifest.fiche ?? {};
+    const sheet = artifacts[map.zone ?? 'comprehension'] ?? {};
+    const picked = {};
+    for (const key of ['profil', 'budget', 'langue', 'registre', 'besoin', 'situation']) {
+      const source = map[key];
+      if (source && sheet[source] !== undefined) picked[key] = sheet[source];
+    }
+    return picked;
+  }
 }

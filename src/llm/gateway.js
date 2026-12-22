@@ -72,9 +72,8 @@ export class RateLimitedQueue {
   async waitForSlot() {
     const now = Date.now();
     this.window = this.window.filter((t) => now - t < 60_000);
-    let wait = Math.max(0, this.lastEnd + this.minIntervalMs - now, this.cooldownUntil - now);
-    if (this.window.length >= this.maxPerMinute) wait = Math.max(wait, 60_000 - (now - this.window[0]) + 250);
-    if (wait > 0) await sleep(wait);
+    const delay = computeSlotDelay({ now, window: this.window, maxPerMinute: this.maxPerMinute, lastEnd: this.lastEnd, minIntervalMs: this.minIntervalMs, cooldownUntil: this.cooldownUntil });
+    if (delay > 0) await sleep(delay);
     this.window.push(Date.now());
   }
 
@@ -97,6 +96,13 @@ export class RateLimitedQueue {
     this.chain = run.catch(() => {});
     return run;
   }
+}
+
+/** Délai (ms) à attendre avant le prochain appel — pur, testable sans dormir. */
+export function computeSlotDelay({ now, window = [], maxPerMinute, lastEnd, minIntervalMs, cooldownUntil = 0 }) {
+  let wait = Math.max(0, lastEnd + minIntervalMs - now, cooldownUntil - now);
+  if (window.length >= maxPerMinute) wait = Math.max(wait, 60_000 - (now - window[0]) + 250);
+  return wait;
 }
 
 /** Fournisseur basé sur le SDK z-ai (utilisable côté serveur uniquement). */

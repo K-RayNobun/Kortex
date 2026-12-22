@@ -1,0 +1,60 @@
+{
+  "_comment": "Registre par défaut. Dans l'environnement z-ai, les trois profils aboutissent au même modèle hébergé (glm-4-plus) ; c'est la structure de routage qui est réelle. Remplacez ces entrées (via KORTEX_MODELS_FILE) pour rattacher de vrais fournisseurs distincts.",
+  "entries": [
+    {
+      "id": "kortex-aiguilleur",
+      "provider": "zai",
+      "model": "glm-4.5-air",
+      "label": "Aiguilleur — lecture rapide de requêtes, triage, classification",
+      "strengths": ["lecture", "analyse", "synthese"],
+      "quality": 3,
+      "speed": 5,
+      "cost": 5,
+      "contextWindow": 128000
+    },
+    {
+      "id": "kortex-comprendeur",
+      "provider": "zai",
+      "model": "glm-4.6",
+      "label": "Comprendeur — intention réelle, situation de conversation, profil",
+      "strengths": ["comprehension", "lecture", "analyse", "traduction"],
+      "quality": 5,
+      "speed": 3,
+      "cost": 3,
+      "contextWindow": 200000
+    },
+    {
+      "id": "kortex-stratege",
+      "provider": "zai",
+      "model": "glm-4.6",
+      "label": "Stratège — décision du prochain pas, négociation, objections",
+      "strengths": ["strategie", "negociation", "resolution", "analyse"],
+      "quality": 5,
+      "speed": 2,
+      "cost": 2,
+      "contextWindow": 200000
+    },
+    {
+      "id": "kortex-orateur",
+      "provider": "zai",
+      "model": "glm-4.5-air",
+      "label": "Orateur — formulation naturelle, registre de langue, idiomes",
+      "strengths": ["expression", "style", "traduction"],
+      "quality": 4,
+      "speed": 4,
+      "cost": 4,
+      "contextWindow": 128000
+    },
+    {
+      "id": "kortex-critique",
+      "provider": "zai",
+      "model": "glm-4.6",
+      "label": "Critique — évaluation de la production d'une autre IA",
+      "strengths": ["critique", "analyse"],
+      "quality": 4,
+      "speed": 3,
+      "cost": 3,
+      "contextWindow": 200000
+    }
+  ]
+}

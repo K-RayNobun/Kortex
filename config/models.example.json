@@ -1,0 +1,29 @@
+{
+  "_comment": "Exemple de registre multi-fournisseurs. Copiez vers config/models.json, exportez KORTEX_MODELS_FILE=config/models.json et KORTEX_OPENAI_PROVIDERS=config/providers.example.json, puis définissez les clés dans l'environnement (jamais dans ce fichier).",
+  "entries": [
+    {
+      "id": "openai-stratege",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "label": "Stratège — raisonnement et décision",
+      "strengths": ["strategie", "negociation", "resolution", "analyse"],
+      "quality": 4, "speed": 4, "cost": 4, "contextWindow": 128000
+    },
+    {
+      "id": "mistral-comprendeur",
+      "provider": "mistral",
+      "model": "mistral-small-latest",
+      "label": "Comprendeur — intention, lecture entre les lignes",
+      "strengths": ["comprehension", "lecture", "traduction", "expression"],
+      "quality": 4, "speed": 5, "cost": 5, "contextWindow": 32000
+    },
+    {
+      "id": "zai-orateur",
+      "provider": "zai",
+      "model": "glm-4.5-air",
+      "label": "Orateur — style et formulation",
+      "strengths": ["expression", "style", "critique"],
+      "quality": 4, "speed": 4, "cost": 4, "contextWindow": 128000
+    }
+  ]
+}

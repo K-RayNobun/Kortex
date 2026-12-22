@@ -99,6 +99,21 @@ export const GUARDS = {
     const repetees = phrases(output?.texte ?? '').filter((p) => deja.has(p));
     return repetees.length ? [`phrase(s) déjà dite(s) au tour précédent : « ${repetees[0].slice(0, 60)}… »`] : [];
   },
+  /** Zone expression : ne pas redire ce qui vient d'être dit au client (avancer, pas répéter). */
+  pas_de_repetition: (output, ctx = {}) => {
+    const precedemment = stringsOf(ctx.inputs?.extra?.dernieres_repliques ?? ctx.inputs?.artifacts?.dernieres_repliques ?? '').join(' ');
+    if (!precedemment.trim()) return [];
+    const bigrams = (text) => {
+      const words = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+      return new Set(words.slice(1).map((w, i) => `${words[i]} ${w}`));
+    };
+    const avant = bigrams(precedemment);
+    const nouveaux = [...bigrams(stringsOf(output).join(' '))];
+    if (!nouveaux.length) return [];
+    const repris = nouveaux.filter((b) => avant.has(b)).length;
+    if (repris / nouveaux.length >= 0.45) return [`${Math.round((100 * repris) / nouveaux.length)} % de ce que tu as déjà dit au client se retrouve ici : reformule et fais avancer`];
+    return [];
+  },
   /** Zone expression : ne pas dépasser le nombre de phrases prévu. */
   phrases_max: (output, { params = {} } = {}) => {
     const texte = stringsOf(output).join(' ');

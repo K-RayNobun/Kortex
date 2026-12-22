@@ -65,7 +65,7 @@ export class Zone {
         continue;
       }
       output = parsed.data;
-      const check = await supervisor.check({ zone: this, output, raw, artifacts, brief });
+      const check = await supervisor.check({ zone: this, output, raw, artifacts, brief, inputs });
       checks = [{ ok: check.ok, issues: check.issues, critic: check.critic }];
       history.push({ attempt: attempts, ok: check.ok, issues: check.issues });
       if (check.ok) break;

@@ -23,7 +23,7 @@ export class Supervisor {
   }
 
   /** Vérifications sans modèle : forme (contrat JSON) puis gardes déclarées par la zone. */
-  inspect({ zone, output, raw, artifacts, brief = '' }) {
+  inspect({ zone, output, raw, artifacts, brief = '', inputs = null }) {
     const issues = [];
     const shape = validateShape(output, zone.schema);
     shape.forEach((message) => issues.push({ source: 'contrat', message }));
@@ -35,7 +35,7 @@ export class Supervisor {
       }
       if (name === 'contrat') continue;
       try {
-        for (const message of guard(output, { artifacts, brief, params: zone.guardParams?.[name] ?? {}, raw })) {
+        for (const message of guard(output, { artifacts, brief, inputs, params: zone.guardParams?.[name] ?? {}, raw })) {
           issues.push({ source: name, message });
         }
       } catch (error) {
@@ -65,8 +65,8 @@ export class Supervisor {
     return { verdict: parsed.data.verdict === 'rejete' ? 'rejete' : 'accepte', problems, notes: parsed.data.notes ?? {} };
   }
 
-  async check({ zone, output, raw, artifacts, brief }) {
-    const issues = this.inspect({ zone, output, raw, artifacts });
+  async check({ zone, output, raw, artifacts, brief, inputs }) {
+    const issues = this.inspect({ zone, output, raw, artifacts, brief, inputs });
     let criticResult = { verdict: 'accepte', problems: [], notes: {} };
     if (!issues.length) {
       criticResult = await this.critique({ zone, output, artifacts, brief });

@@ -121,7 +121,8 @@
         "sans_air_d_ia",
         "longueur_max",
         "phrases_max",
-        "question_si_demandee"
+        "question_si_demandee",
+        "sans_repetition"
       ],
       "guardParams": {
         "longueur_max": {

@@ -5,7 +5,7 @@ import { Session } from '../memory/conversation.js';
 export const SCENARIOS = [
   {
     nom: 'Ouverture en camfranglais : le prix d abord, sans modèle nommé',
-    messages: ["C'est combra le tel que tu as là dans le carton ?", "Un petit tel pas cher, juste pour WhatsApp et la lumière.", 'Le K-Phone S10 il est à combien ?', "Hélas, 68 c'est trop pour moi. Je peux donner 55."],
+    messages: ["Eh mon frère, combra le tel là ?", "Un petit tel pas cher, juste pour WhatsApp et la lumière.", 'Le K-Phone S10 il est à combien ?', "Hélas, 68 c'est trop pour moi. Je peux donner 55."],
   },
   {
     nom: 'Achat pour un étudiant : le client est un parent prudent',
@@ -13,7 +13,7 @@ export const SCENARIOS = [
   },
   {
     nom: 'Client méfiant en pidgin : la mauvaise expérience d’un autre vendeur',
-    messages: ['Wuna, this thing di get warranty? Because the last one wey I buy for Bonabéri, e spoil after two months and the guy disappear.', 'How many months warranty? And if e spoil, wetin I go do?'],
+    messages: ['Eh, this phone di get warranty? Because I don buy one for Bonabéri before, e spoil quick and the man vanish.', 'How many months? And if e spoil wetin I go do?'],
   },
   {
     nom: 'Comparaison : le client dit que c est moins cher ailleurs',

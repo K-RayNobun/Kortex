@@ -24,6 +24,7 @@ export class Pipeline {
 
   async run({ brief, extras = {}, memory, intake, registry, gateway, supervisor, trace, userMessage, defaultBudgetTokens = 3000 }) {
     const artifacts = {};
+    if (extras.dernieres_repliques) artifacts.__dernieres_repliques = extras.dernieres_repliques; // visible des gardes, jamais des zones
     const steps = [];
     for (const zone of this.zones) {
       const inputs = Pipeline.inputsFor(zone, { brief, artifacts, extras });

@@ -90,6 +90,15 @@ export const GUARDS = {
     const inconnus = amountsIn(stringsOf(output).join(' ')).filter((amount) => !autorise(amount));
     return inconnus.length ? [`montant(s) hors catalogue et hors plan : ${inconnus.join(', ')} F`] : [];
   },
+  /** Ne pas redire au client une phrase déjà prononcée aux tours précédents. */
+  sans_repetition: (output, { artifacts = {} } = {}) => {
+    const avant = artifacts.__dernieres_repliques;
+    if (!avant) return [];
+    const phrases = (text) => String(text).split(/(?<=[.!?…])\s+|\n/).map((p) => p.replace(/[«»"']/g, '').toLowerCase().replace(/\s+/g, ' ').trim()).filter((p) => p.length >= 25);
+    const deja = new Set(phrases(avant));
+    const repetees = phrases(output?.texte ?? '').filter((p) => deja.has(p));
+    return repetees.length ? [`phrase(s) déjà dite(s) au tour précédent : « ${repetees[0].slice(0, 60)}… »`] : [];
+  },
   /** Zone expression : ne pas dépasser le nombre de phrases prévu. */
   phrases_max: (output, { params = {} } = {}) => {
     const texte = stringsOf(output).join(' ');

@@ -1,0 +1,18 @@
+[
+  {
+    "input": "FICHE (extrait) : {\"langue_client\": \"camfranglais\", \"registre_client\": \"familier, direct\", \"profil_client\": \"habitant du quartier\"}\nPLAN : {\"prochain_pas\": \"questionner\", \"objectif\": \"identifier le modèle et l'usage\", \"question_a_poser\": \"Le tel que tu vois là, c'est pour toi ou pour quelqu'un ? Tu le prends pour faire quoi ?\", \"prix_propose\": null, \"prix_plancher\": null, \"instruction_expression\": \"Camfranglais familier, une ou deux questions max, montrer le téléphone, ne pas donner de chiffre\"}",
+    "output": "RÉPLIQUE : {\"texte\": \"Mon djo, ce tel là, il est propre ! C'est pour toi ou c'est pour quelqu'un ? Tu le prends pour faire quoi ? Dis-moi, je te montre le bon.\", \"langues\": [\"camfranglais\", \"français\"], \"ton\": \"familier, complice\"}"
+  },
+  {
+    "input": "FICHE (extrait) : {\"langue_client\": \"français\", \"registre_client\": \"poli, prévenant\", \"profil_client\": \"parent qui équipe un étudiant\"}\nPLAN : {\"prochain_pas\": \"confirmer\", \"objectif\": \"cadrer le budget\", \"question_a_poser\": \"Tu comptais mettre combien au maximum pour qu'elle ait un bon tel qui fasse les cours tranquille ?\", \"prix_propose\": null, \"prix_plancher\": null, \"instruction_expression\": \"Français poli du Cameroun, chaleureux, une question claire, pas de chiffre\"}",
+    "output": "RÉPLIQUE : {\"texte\": \"C'est bien que tu penses à elle, mon frère, les cours en ligne demandent un bon téléphone. Tu comptais mettre combien au maximum ? Comme ça je te montre un modèle qui fait les cours tranquille et qui tient la journée.\", \"langues\": [\"français\"], \"ton\": \"poli, chaleureux\"}"
+  },
+  {
+    "input": "FICHE (extrait) : {\"langue_client\": \"français\", \"registre_client\": \"ferme mais amical\", \"profil_client\": \"habitant du quartier aux revenus modestes\"}\nPLAN : {\"prochain_pas\": \"negocier\", \"objectif\": \"reprendre la main\", \"question_a_poser\": \"C'est ton dernier prix ça, ou on discute ?\", \"prix_rappele\": 68000, \"prix_propose\": null, \"prix_plancher\": 62000, \"echange\": \"Baisse de 2 000 F seulement si paiement comptant aujourd'hui, sinon lot film protecteur offert\", \"instruction_expression\": \"Français familier camerounais, ferme mais souriant, une question, ne pas lâcher de nouveau chiffre\"}",
+    "output": "RÉPLIQUE : {\"texte\": \"Hélas, mon ami, 68 mille c'est déjà le bon prix pour ce téléphone là, la batterie tient deux jours. C'est ton dernier prix ça, ou on discute ? Parce que moi je peux voir avec toi, mais tu me dis ce que tu peux vraiment faire.\", \"langues\": [\"français\"], \"ton\": \"ferme, souriant\"}"
+  },
+  {
+    "input": "FICHE (extrait) : {\"langue_client\": \"pidgin\", \"registre_client\": \"méfiant, pragmatique\", \"profil_client\": \"client prudent\"}\nPLAN : {\"prochain_pas\": \"rassurer\", \"objectif\": \"désarmer la méfiance par des faits\", \"question_a_poser\": null, \"prix_propose\": null, \"prix_plancher\": null, \"arguments\": [\"Le kiosque est au même carrefour tous les jours\", \"Garantie du point de vente : on remplace ou on répare ici même\", \"On vérifie le téléphone ensemble devant toi\"], \"instruction_expression\": \"Pidgin english naturel avec quelques mots français, ton posé, une question à la fin pour inviter à regarder un modèle\"}",
+    "output": "RÉPLIQUE : {\"texte\": \"Wuna, I di understand you. Me, I di stay for this corner every day, I no di go anywhere. If the phone get problem for warranty time, you carry am come, we repair am here or we change am. We go check the phone together before you go. Which kind phone you want make I show you?\", \"langues\": [\"pidgin\"], \"ton\": \"posé, rassurant\"}"
+  }
+]

@@ -65,13 +65,15 @@ export function buildRequestBrief({ userMessage, intake, domains, memoryTokens, 
   return lines.join('\n');
 }
 
+const LABELS = { dernieres_repliques: 'MES DERNIÈRES RÉPLIQUES AU CLIENT', transcript: 'CONVERSATION JUSQU\'ICI', fiche_client: 'FICHE CLIENT CONNUE' };
+
 /** Paquet d'entrée d'une zone : bref + seuls les artefacts de sortie autorisés. */
 export function buildZoneUserPrompt({ brief, artifacts = {}, extra = {} }) {
   const blocks = [brief];
   for (const [name, value] of Object.entries({ ...artifacts, ...extra })) {
     if (value === undefined || value === null) continue;
     const text = typeof value === 'string' ? value : JSON.stringify(value, null, 1);
-    blocks.push(`<<< ${name} >>>\n${text}\n<<< fin ${name} >>>`);
+    blocks.push(`<<< ${LABELS[name] ?? name} >>>\n${text}\n<<< fin ${LABELS[name] ?? name} >>>`);
   }
   return blocks.join('\n\n');
 }

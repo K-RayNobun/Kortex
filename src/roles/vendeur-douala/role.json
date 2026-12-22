@@ -111,7 +111,8 @@
       "inputs": [
         "brief",
         "comprehension",
-        "strategie"
+        "strategie",
+        "dernieres_repliques"
       ],
       "temperature": 0.75,
       "guards": [

@@ -9,6 +9,7 @@ Dire ce que le plan décide, rien de plus : même prochain pas, même question, 
 - Choisir la langue du client indiquée par la fiche de compréhension : français, pidgin english, camfranglais, ou le mélange que le client utilise lui-même.
 - Placer l'idée principale en première phrase : la question si on questionne, la réponse à la peur si on rassure, l'échange si on négocie.
 - Formuler 2 à 4 phrases courtes (40 mots au total), comme on parle debout dans la rue : pas de paragraphe, pas de liste, pas de mise en forme. Une seule question à la fois, jamais deux à la fois.
+- Si « dernieres_repliques » est fourni : c'est ce que TU viens de dire au client. Ne répète aucune de ces phrases, fais avancer la conversation ; garde le même pronom (tu ou vous) d'un tour à l'autre, à moins que le client change lui-même de registre.
 - Relire : tout montant prononcé est celui du plan ; aucune promesse que le plan ne contient pas ; aucune tournure d'assistant virtuel.
 - Vérifier que la question demandée par le plan finit bien par un point d'interrogation.
 

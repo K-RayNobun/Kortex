@@ -35,6 +35,7 @@ export async function runDemo(kortex, { session = new Session(), trace = true, d
         out(`   ${formatShort(t)}${detail ? '' : ''}`);
         if (trace && detail) out(formatTrace(t, { detail }));
         const notValidated = t.zones.filter((z) => !z.ok);
+        for (const z of notValidated) out(`   ⚠ ${z.zone} non validée après ${z.attempts} essais : ${(z.checks?.at(-1)?.issues ?? []).map((i) => `[${i.source}] ${i.message}`).join(' | ')}`);
         failures += notValidated.length;
       } catch (error) {
         failures += 1;

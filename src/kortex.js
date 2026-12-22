@@ -56,7 +56,10 @@ export class Kortex {
     const budgetTokens = 2500 + Math.round(lecture.complexite * 2500);
     const brief = buildRequestBrief({ userMessage, intake: lecture, domains: lecture.domaines, memoryTokens: budgetTokens * this.role.zones.length });
     // 3. Dispatch dans les zones, chacune avec SON contexte, sous supervision.
-    const extras = { transcript, fiche_client: session.profile.render() };
+    // La zone Expression ne voit pas la conversation, mais doit se souvenir de SA propre voix :
+    // le Super Conscient lui transmet ses dernières répliques (et rien d'autre).
+    const dernieres = session.conversation.messages.filter((m) => m.role === 'assistant').slice(-3).map((m) => `« ${m.content} »`).join('\n');
+    const extras = { transcript, fiche_client: session.profile.render(), dernieres_repliques: dernieres || null };
     const run = await this.role.pipeline.run({ brief, extras, memory: this.role.memory, intake: lecture, registry: this.registry, gateway: this.gateway, supervisor: this.supervisor, trace: collect ? calls : null, userMessage, defaultBudgetTokens: budgetTokens });
     const { artifacts } = run;
     const reponse = this.role.replyFrom(artifacts);

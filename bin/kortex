@@ -1,0 +1,8 @@
+#!/usr/bin/env node
+// Point d'entrée unique : un seul appel vers Kortex.
+import { main } from '../src/cli/cli.js';
+
+main(process.argv.slice(2)).catch((err) => {
+  console.error('Kortex : erreur ->', err.message);
+  process.exit(1);
+});

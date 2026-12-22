@@ -1,0 +1,19 @@
+{
+  "name": "kortex",
+  "version": "0.1.0",
+  "description": "Kortex — super conscient qui orchestre des IA réceptrices : lecture de la requête, tri du contexte universel, prompt engineering, routage, supervision.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": { "kortex": "./bin/kortex" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node bin/kortex chat",
+    "chat": "node bin/kortex chat",
+    "test": "node --test tests/",
+    "demo": "node bin/kortex demo"
+  },
+  "dependencies": {
+    "z-ai-web-dev-sdk": "^0.0.18"
+  }
+}

@@ -77,11 +77,16 @@ export const GUARDS = {
     return /[?？]/.test(texte) ? [] : ['la stratégie demande une question, la réplique n’en contient pas'];
   },
   /** Les faits du catalogue ne sont pas inventés : un montant prononcé doit être un prix connu. */
-  montants_du_catalogue: (output, { params = {} } = {}) => {
+  montants_du_catalogue: (output, ctx = {}) => {
+    const params = ctx.params ?? {};
     const known = new Set((params.prixConnus ?? []).map(Number));
     const fourchettes = (params.fourchettes ?? []).map(([b, h]) => [Number(b), Number(h)]);
     if (!known.size && !fourchettes.length) return [];
-    const autorise = (amount) => known.has(amount) || fourchettes.some(([b, h]) => amount >= b && amount <= h);
+    // Sont aussi admis les montants que le CLIENT a lui-même prononcés (son budget, une offre) :
+    // les répéter n'est pas un prix du vendeur.
+    const { brief = '', artifacts = {} } = ctx ?? {};
+    const duClient = new Set(amountsIn(`${brief} ${JSON.stringify(artifacts.comprehension ?? {})}`));
+    const autorise = (amount) => known.has(amount) || duClient.has(amount) || fourchettes.some(([b, h]) => amount >= b && amount <= h);
     const inconnus = amountsIn(stringsOf(output).join(' ')).filter((amount) => !autorise(amount));
     return inconnus.length ? [`montant(s) hors catalogue et hors plan : ${inconnus.join(', ')} F`] : [];
   },

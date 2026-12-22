@@ -56,6 +56,9 @@ export class Intake {
     const problems = validateShape(intake, INTAKE_SCHEMA);
     if (problems.length) throw new Error(`Super Conscient : lecture incomplète (${problems.join('; ')})`);
     // Sécurité : un domaine cité mais inconnu est rapproché du domaine connu le plus proche par leurs termes.
+    for (const key of Object.keys(intake)) {
+      if (typeof intake[key] === 'string') intake[key] = intake[key].trim().replace(/^["'«]+|["'»]+$/g, '').trim();
+    }
     intake.domaines = (intake.domaines ?? []).map((d) => this.resolveDomain(d));
     if (!intake.domaines.length) intake.domaines = ['general'];
     if (typeof intake.complexite !== 'number' || Number.isNaN(intake.complexite)) intake.complexite = 0.4;

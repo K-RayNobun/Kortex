@@ -47,23 +47,49 @@ const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 /**
  * File sérialisée : un seul appel à la fois dans le processus, avec un délai
- * minimal entre deux appels (les quotas des fournisseurs comptent par seconde).
+ * minimal entre deux appels ET une fenêtre glissante (au plus `maxPerMinute`
+ * appels sur 60 s), car les quotas des fournisseurs se comptent souvent à la minute.
+ * Après un 429, un temps de refroidissement s'ajoute et double à chaque nouveau 429.
  */
 export class RateLimitedQueue {
-  constructor(minIntervalMs = 1200) {
+  constructor(minIntervalMs = 1200, { maxPerMinute = 14, cooldownMs = 20000 } = {}) {
     this.minIntervalMs = minIntervalMs;
+    this.maxPerMinute = maxPerMinute;
+    this.cooldownMs = cooldownMs;
+    this.cooldownUntil = 0;
+    this.strikes = 0;
     this.chain = Promise.resolve();
     this.lastEnd = 0;
+    this.window = [];
     this.calls = 0;
+  }
+
+  note429() {
+    this.strikes += 1;
+    this.cooldownUntil = Math.max(this.cooldownUntil, Date.now() + this.cooldownMs * 2 ** (this.strikes - 1));
+  }
+
+  async waitForSlot() {
+    const now = Date.now();
+    this.window = this.window.filter((t) => now - t < 60_000);
+    let wait = Math.max(0, this.lastEnd + this.minIntervalMs - now, this.cooldownUntil - now);
+    if (this.window.length >= this.maxPerMinute) wait = Math.max(wait, 60_000 - (now - this.window[0]) + 250);
+    if (wait > 0) await sleep(wait);
+    this.window.push(Date.now());
   }
 
   schedule(fn) {
     const run = this.chain.then(async () => {
-      const wait = this.lastEnd + this.minIntervalMs - Date.now();
-      if (wait > 0) await sleep(wait);
+      await this.waitForSlot();
       try {
         this.calls += 1;
-        return await fn();
+        const result = await fn();
+        this.strikes = 0;
+        this.cooldownUntil = 0;
+        return result;
+      } catch (error) {
+        if (statusOf(error) === 429) this.note429();
+        throw error;
       } finally {
         this.lastEnd = Date.now();
       }
@@ -150,9 +176,10 @@ export class OpenAICompatProvider {
 }
 
 export class LlmGateway {
-  constructor({ retries = 4, baseDelayMs = 1500, minIntervalMs = 1200, onRetry = null } = {}) {
+  constructor({ retries = 6, baseDelayMs = 1500, minIntervalMs = 1200, maxPerMinute = 14, onRetry = null } = {}) {
     this.providers = new Map();
-    this.queue = new RateLimitedQueue(minIntervalMs);
+    this.queue = new RateLimitedQueue(minIntervalMs, { maxPerMinute });
+    this.queue.onRetry = null;
     this.retries = retries;
     this.baseDelayMs = baseDelayMs;
     this.onRetry = onRetry;
@@ -174,7 +201,7 @@ export class LlmGateway {
     const target = this.provider(provider);
     return this.queue.schedule(() => callWithRetry(
       () => target.complete({ model, messages, temperature, maxTokens, json }),
-      { retries: this.retries, baseDelayMs: this.baseDelayMs, isRetryable: isRetryable, onRetry: this.onRetry },
+      { retries: this.retries, baseDelayMs: this.baseDelayMs, maxDelayMs: 40000, isRetryable: isRetryable, onRetry: this.onRetry },
     ));
   }
 }

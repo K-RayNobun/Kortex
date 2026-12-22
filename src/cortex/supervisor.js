@@ -23,7 +23,7 @@ export class Supervisor {
   }
 
   /** Vérifications sans modèle : forme (contrat JSON) puis gardes déclarées par la zone. */
-  inspect({ zone, output, raw, artifacts }) {
+  inspect({ zone, output, raw, artifacts, brief = '' }) {
     const issues = [];
     const shape = validateShape(output, zone.schema);
     shape.forEach((message) => issues.push({ source: 'contrat', message }));
@@ -35,7 +35,7 @@ export class Supervisor {
       }
       if (name === 'contrat') continue;
       try {
-        for (const message of guard(output, { artifacts, params: zone.guardParams?.[name] ?? {}, raw })) {
+        for (const message of guard(output, { artifacts, brief, params: zone.guardParams?.[name] ?? {}, raw })) {
           issues.push({ source: name, message });
         }
       } catch (error) {

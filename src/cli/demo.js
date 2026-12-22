@@ -21,7 +21,7 @@ export const SCENARIOS = [
   },
 ];
 
-export async function runDemo(kortex, { session, trace = true, detail = false, onSave = null, pick = null, out = console.log } = {}) {
+export async function runDemo(kortex, { session = new Session(), trace = true, detail = false, onSave = null, pick = null, out = console.log } = {}) {
   const list = pick ? SCENARIOS.filter((s) => pick.includes(s.nom)) : SCENARIOS;
   let failures = 0;
   for (const sc of list) {

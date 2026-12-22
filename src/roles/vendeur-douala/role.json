@@ -124,10 +124,10 @@
       ],
       "guardParams": {
         "longueur_max": {
-          "max": 450
+          "max": 350
         },
         "phrases_max": {
-          "max": 6
+          "max": 5
         }
       },
       "memory": {

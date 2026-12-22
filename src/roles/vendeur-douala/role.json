@@ -78,6 +78,7 @@
       ],
       "temperature": 0.4,
       "guards": [
+        "prix_null_ou_reels",
         "prix_plancher",
         "sans_air_d_ia"
       ],

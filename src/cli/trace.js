@@ -11,12 +11,12 @@ export function formatTrace(trace, { detail = true } = {}) {
   out.push(`  langue/registre    : ${l.langue}${l.registre ? ` / ${l.registre}` : ''}   urgence : ${l.urgence}   complexité : ${Math.round((l.complexite ?? 0) * 100)} %`);
   out.push(`  domaines rappelés  : ${(l.domaines ?? []).join(', ')}   modèle de lecture : ${l.model?.id}`);
   out.push(`  observation        : ${l.observation ?? '—'}`);
+  for (const a of trace.appels ?? []) out.push(`  appel ${String(a.zone).padEnd(13)} ${a.model.padEnd(20)} essai ${a.attempt}  ${Math.round(a.ms / 100) / 10} s  in ${a.usage?.prompt_tokens ?? '?'} / out ${a.usage?.completion_tokens ?? '?'} tokens`);
   for (const z of trace.zones ?? []) {
     out.push(line(), `ZONE ${z.nom} — ${z.aire}`);
     out.push(`  modèle routé       : ${z.model} (score ${z.score}) via ${z.provider}   tentatives : ${z.attempts}   ${z.ok ? 'validée' : 'NON VALIDÉE'}   ${Math.round(z.ms / 1000)} s`);
     out.push(`  mémoire            : ${z.memory.length ? z.memory.map((m) => `${m.domain}/${m.id.split(':').pop()}`).join(', ') : 'aucune'} (${z.memoryTokens} tokens)`);
-    const checks = z.checks?.at(-1);
-    if (checks && !checks.ok) out.push(`  rejets             : ${checks.issues.map((i) => `[${i.source}] ${i.message}`).join(' | ')}`);
+    for (const h of z.history ?? []) if (!h.ok) out.push(`  rejet (essai ${h.attempt})  : ${h.issues.map((i) => `[${i.source}] ${i.message}`).join(' | ')}`);
     if (detail) out.push(`  sortie             : ${JSON.stringify(z.output).slice(0, 900)}`);
   }
   out.push(line(), `RÉPONSE : ${trace.reponse ?? ''}`);

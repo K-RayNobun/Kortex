@@ -48,6 +48,7 @@ export class Zone {
     let output = null;
     let raw = null;
     let checks = [];
+    const history = [];
     let attempts = 0;
     let lastShapeIssue = null;
     for (attempts = 1; attempts <= 1 + maxRepairs; attempts += 1) {
@@ -66,9 +67,10 @@ export class Zone {
       output = parsed.data;
       const check = await supervisor.check({ zone: this, output, raw, artifacts, brief });
       checks = [{ ok: check.ok, issues: check.issues, critic: check.critic }];
+      history.push({ attempt: attempts, ok: check.ok, issues: check.issues });
       if (check.ok) break;
       repair = `REJET DU SUPERVISEUR sur ta dernière sortie : ${check.issues.map((i) => `- [${i.source}] ${i.message}`).join('; ')}. Corrige et renvoie l'objet JSON complet, conforme au contrat.`;
     }
-    return { output, raw, checks, attempts, ok: checks.at(-1)?.ok ?? false, ms: Date.now() - started, render: this.lastRender };
+    return { output, raw, checks, history, attempts: history.length + (checks.length && !history.length ? attempts : 0), ok: checks.at(-1)?.ok ?? false, ms: Date.now() - started, render: this.lastRender };
   }
 }

@@ -28,7 +28,7 @@ export function buildSystemPrompt({
   if (reasoning) parts.push(`# RAISONNEMENT ATTENDU\n${reasoning}`);
   if (schema) parts.push(`# CONTRAT DE SORTIE\n${describeSchema(schema)}\nAucun texte hors du JSON. Pas de balises markdown.`);
   if (fewShots?.length) {
-    parts.push(`# EXEMPLES (few-shot) — même situation, même méthode, même format de sortie${fewShots.slice(0, 6).map((ex, i) => `\n${ex.input}\n${ex.output}`).join('')}`);
+    parts.push(`# EXEMPLES (few-shot) — ils montrent la méthode, la profondeur d'analyse et le format. Ne recopie jamais leur contenu : la situation réelle est différente.${fewShots.slice(0, 6).map((ex, i) => `\n${ex.input}\n${ex.output}`).join('')}`);
   }
   for (const skill of skills) {
     parts.push(`# COMPÉTENCE : ${skill.title}\n<<< savoir | ${skill.title} >>>\n${skill.content}\n<<< fin savoir >>>`);

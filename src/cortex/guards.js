@@ -7,7 +7,8 @@ const AI_PHRASES = [
   'je suis désolé', 'je suis un modèle', 'je ne peux pas',
   'voici quelques', 'n’hésitez pas à', 'n\'hésitez pas à', 'voilà ce que je propose',
   'en conclusion', 'néanmoins,', 'toutefois,', 'par ailleurs,', 'cela étant dit',
-  'je comprends votre', 'je comprends tout à fait',
+  'je comprends votre', 'je comprends tout à fait', 'je comprends bien', 'je comprends parfaitement', 'bonne initiative',
+  'excellente idee', 'c\'est une excellente', 'volontiers', 'je vous invite a', 'je te propose de', 'veux-tu que je', 'absolument,', 'bien sur,',
 ];
 
 /** Tous les textes d'une sortie structurée, à plat. */
@@ -30,6 +31,16 @@ export function amountsIn(text) {
 }
 
 export const GUARDS = {
+  /** Un prix inconnu se note null : jamais 0, jamais un chiffre négatif. */
+  prix_null_ou_reels: (output) => {
+    const bad = [];
+    for (const key of ['prix_rappele', 'prix_propose', 'prix_plancher']) {
+      const v = output?.[key];
+      if (typeof v === 'number' && v < 1000) bad.push(`${key}=${v}`);
+      if (v !== null && v !== undefined && typeof v !== 'number') bad.push(`${key}=${JSON.stringify(v)} (doit être un nombre ou null)`);
+    }
+    return bad.length ? [`prix sans objet : ${bad.join(', ')} — écrire null à la place`] : [];
+  },
   /** Zone stratégie : le prix proposé ne descend jamais sous le prix plancher. */
   prix_plancher: (output) => {
     const { prix_propose, prix_plancher } = output ?? {};

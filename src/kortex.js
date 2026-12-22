@@ -49,7 +49,6 @@ export class Kortex {
   async penser(userMessage, session = new Session(), { trace: collect = true } = {}) {
     const started = Date.now();
     const calls = [];
-    const push = collect ? (event) => calls.push(event) : null;
     const transcript = session.conversation.transcript({ maxTurns: 10 });
     // 1. Lecture par le Super Conscient : intention, langue, domaines de mémoire à rappeler.
     const lecture = await this.intake.read({ userMessage, transcript, profileText: session.profile.render() });
@@ -58,7 +57,7 @@ export class Kortex {
     const brief = buildRequestBrief({ userMessage, intake: lecture, domains: lecture.domaines, memoryTokens: budgetTokens * this.role.zones.length });
     // 3. Dispatch dans les zones, chacune avec SON contexte, sous supervision.
     const extras = { transcript, fiche_client: session.profile.render() };
-    const run = await this.role.pipeline.run({ brief, extras, memory: this.role.memory, intake: lecture, registry: this.registry, gateway: this.gateway, supervisor: this.supervisor, trace: push, userMessage, defaultBudgetTokens: budgetTokens });
+    const run = await this.role.pipeline.run({ brief, extras, memory: this.role.memory, intake: lecture, registry: this.registry, gateway: this.gateway, supervisor: this.supervisor, trace: collect ? calls : null, userMessage, defaultBudgetTokens: budgetTokens });
     const { artifacts } = run;
     const reponse = this.role.replyFrom(artifacts);
     // 4. Mémoire : la conversation et la fiche client se mettent à jour.
@@ -69,7 +68,7 @@ export class Kortex {
       session,
       trace: {
         role: this.role.id, date: new Date(started).toISOString(), dureeMs: Date.now() - started,
-        lecture, brief, zones: run.steps, appels: calls, memoire: this.role.memory.stats(), artefacts: artifacts,
+        reponse, lecture, brief, zones: run.steps, appels: calls, memoire: this.role.memory.stats(), artefacts: artifacts,
       },
     };
   }

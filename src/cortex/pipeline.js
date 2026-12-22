@@ -45,7 +45,7 @@ export class Pipeline {
       steps.push({
         zone: zone.id, nom: zone.def.nom, aire: zone.def.aire, model: routed.entry.id, provider: routed.entry.provider, score: routed.score,
         memory: memorySelection?.rationale ?? [], memoryTokens: memorySelection?.tokens ?? 0,
-        attempts: result.attempts, ok: result.ok, checks: result.checks, ms: result.ms, usage: trace?.filter((t) => t.zone === zone.id).map((t) => t.usage).at(-1),
+        attempts: result.attempts, ok: result.ok, checks: result.checks, history: result.history, ms: result.ms,
         output: result.output,
       });
       if (!result.ok) steps.at(-1).avertissement = 'zone non validée après corrections : sortie conservée avec réserves';

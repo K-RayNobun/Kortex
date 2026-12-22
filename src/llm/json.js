@@ -59,6 +59,8 @@ export function validateShape(data, schema = {}) {
   if (root === 'object') {
     for (const [field, spec] of Object.entries(schema.properties ?? {})) {
       const value = data[field];
+      const nullable = Array.isArray(spec.type) && spec.type.includes('null');
+      if (value === null && nullable) continue;
       if (spec.required !== false && (value === undefined || value === null || value === '')) {
         errors.push(`champ "${field}" manquant ou vide`);
         continue;
@@ -67,8 +69,10 @@ export function validateShape(data, schema = {}) {
       if (spec.enum && !spec.enum.includes(value)) {
         errors.push(`champ "${field}" = ${JSON.stringify(value)} hors des valeurs admises [${spec.enum.join(', ')}]`);
       }
-      if (spec.type === 'number' && typeof value !== 'number') errors.push(`champ "${field}" doit être un nombre`);
-      if (spec.type === 'string' && typeof value !== 'string') errors.push(`champ "${field}" doit être une chaîne`);
+      const types = Array.isArray(spec.type) ? spec.type : [spec.type ?? 'string'];
+      if (types.includes('number') && !types.includes('string') && typeof value !== 'number') errors.push(`champ "${field}" doit être un nombre`);
+      if (types.includes('string') && !types.includes('number') && typeof value !== 'string') errors.push(`champ "${field}" doit être une chaîne`);
+      if (types.includes('array') && !Array.isArray(value)) errors.push(`champ "${field}" doit être un tableau`);
       if (spec.type === 'array' && !Array.isArray(value)) errors.push(`champ "${field}" doit être un tableau`);
       if (spec.type === 'object' && (typeof value !== 'object' || value === null || Array.isArray(value))) {
         errors.push(`champ "${field}" doit être un objet`);

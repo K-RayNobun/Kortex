@@ -131,7 +131,7 @@ test('zone : un modèle qui se trompe puis se corrige → validé en 2 essais, c
   assert.equal(res.history.length, 2);
   assert.equal(res.output.prix_propose, 65000);
   assert.equal(seen.length, 2);
-  assert.match(seen[1].at(-1), /REJET DU SUPERVISEUR[\s\S]*sous le prix plancher/);
+  assert.match(seen[1], /REJET DU SUPERVISEUR[\s\S]*sous le prix plancher/);
 });
 
 // ---------- Limiteur ----------

@@ -15,11 +15,13 @@ function parseSystemPrompt(markdown) {
   const sections = { ...meta };
   for (const part of body.split(/^##\s+/m).filter((p) => p.trim())) {
     const newline = part.indexOf('\n');
-    const title = (newline === -1 ? part : part.slice(0, newline)).trim().toLowerCase();
+    const title = (newline === -1 ? part : part.slice(0, newline)).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
     const content = (newline === -1 ? '' : part.slice(newline)).trim();
     const lines = content.split('\n').map((l) => l.trim()).filter(Boolean);
     const items = lines.filter((l) => l.startsWith('- ')).map((l) => l.slice(2).trim());
-    sections[title] = items.length && items.length === lines.length ? items : content;
+    const canonical = title.startsWith('etapes') ? 'etapes' : title.startsWith('raisonnement') ? 'raisonnement' : title.startsWith('interdits') ? 'interdits' : title;
+    sections[canonical] = items.length && items.length === lines.length ? items : content;
   }
   return sections;
 }
@@ -89,7 +91,7 @@ export class Role {
    * prononcer un montant que le catalogue ne justifie pas.
    */
   armCatalogueGuards() {
-    const items = this.data.catalogue?.items ?? [];
+    const items = [...this.data.catalogue?.items ?? [], ...this.data.catalogue?.lots ?? []];
     const prixConnus = items.flatMap((i) => [i.prix, i.plancher]).filter(Number.isFinite);
     const fourchettes = items.filter((i) => Number.isFinite(i.plancher)).map((i) => [i.plancher, i.prix]);
     for (const zone of this.zones) {

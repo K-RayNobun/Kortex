@@ -1,0 +1,153 @@
+{
+  "_comment": "DONNÉES D'EXEMPLE. Produits, prix, stocks et garanties sont fictifs : remplacez-les par votre propre catalogue. `items` et `lots` alimentent les gardes du superviseur (prix connus, fourchettes plancher..prix) ; `markdown` est ingéré dans la mémoire universelle (domaine produits).",
+  "domaine": "produits",
+  "items": [
+    {
+      "id": "kphone-s10",
+      "nom": "K-Phone S10 (64 Go, 3 Go RAM)",
+      "categorie": "telephone",
+      "prix": 68000,
+      "plancher": 62000,
+      "stock": 4,
+      "fiche": [
+        "Écran 6,5 pouces",
+        "Batterie 5 000 mAh : environ deux jours d'usage normal",
+        "64 Go de mémoire, 3 Go de RAM",
+        "Double SIM, 4G"
+      ],
+      "benefices": [
+        "Batterie longue pour les jours sans électricité",
+        "Mémoire suffisante pour les cours et les réseaux"
+      ],
+      "garantie": "3 mois au point de vente ; échange sous 7 jours en cas de défaut d'usine"
+    },
+    {
+      "id": "kphone-xpro",
+      "nom": "K-Phone X Pro (128 Go, 6 Go RAM)",
+      "categorie": "telephone",
+      "prix": 115000,
+      "plancher": 105000,
+      "stock": 2,
+      "fiche": [
+        "Écran 6,7 pouces AMOLED",
+        "128 Go de mémoire, 6 Go de RAM",
+        "Charge rapide 25 W incluse",
+        "Appareil photo 50 MP"
+      ],
+      "benefices": [
+        "Fluide pour les applications gourmandes et les jeux",
+        "Photos nettes, charge rapide"
+      ],
+      "garantie": "3 mois au point de vente ; échange sous 7 jours en cas de défaut d'usine"
+    },
+    {
+      "id": "powerbank",
+      "nom": "Powerbank 20 000 mAh",
+      "categorie": "accessoire",
+      "prix": 15000,
+      "plancher": 12000,
+      "stock": 9,
+      "fiche": [
+        "20 000 mAh, deux sortes USB",
+        "Témoins de charge à 4 points"
+      ],
+      "benefices": [
+        "Quatre à cinq recharges de téléphone",
+        "Pratique lors des coupures d'électricité"
+      ],
+      "garantie": "2 semaines contre défaut d'usine"
+    },
+    {
+      "id": "ecouteurs",
+      "nom": "Écouteurs filaires",
+      "categorie": "accessoire",
+      "prix": 3500,
+      "plancher": 2500,
+      "stock": 25,
+      "fiche": [
+        "Filaire jack 3,5 mm",
+        "Micro intégré"
+      ],
+      "benefices": [
+        "Écouter les cours sans être dérangé"
+      ],
+      "garantie": "1 semaine contre défaut d'usine"
+    },
+    {
+      "id": "enceinte",
+      "nom": "Enceinte Bluetooth Boom 8",
+      "categorie": "accessoire",
+      "prix": 22000,
+      "plancher": 18000,
+      "stock": 3,
+      "fiche": [
+        "Bluetooth, USB, carte mémoire",
+        "Autonomie annoncée : environ 6 heures"
+      ],
+      "benefices": [
+        "Son fort pour la boutique ou la maison"
+      ],
+      "garantie": "2 semaines contre défaut d'usine"
+    },
+    {
+      "id": "chargeur",
+      "nom": "Chargeur rapide 25 W",
+      "categorie": "accessoire",
+      "prix": 6000,
+      "plancher": 4500,
+      "stock": 12,
+      "fiche": [
+        "Charge rapide 25 W, câble USB-C fourni"
+      ],
+      "benefices": [
+        "Recharge le téléphone en environ une heure sur les modèles compatibles"
+      ],
+      "garantie": "1 semaine contre défaut d'usine"
+    },
+    {
+      "id": "film",
+      "nom": "Film protecteur (posé)",
+      "categorie": "accessoire",
+      "prix": 1500,
+      "plancher": 1000,
+      "stock": 40,
+      "fiche": [
+        "Film trempé posé sur place"
+      ],
+      "benefices": [
+        "Protège l'écran dès le premier jour"
+      ],
+      "garantie": "Reposé gratuitement si des bulles dans les 3 jours"
+    },
+    {
+      "id": "carte",
+      "nom": "Carte mémoire 64 Go",
+      "categorie": "accessoire",
+      "prix": 8000,
+      "plancher": 6000,
+      "stock": 15,
+      "fiche": [
+        "microSDXC 64 Go avec adaptateur"
+      ],
+      "benefices": [
+        "Plus de place pour les cours et les photos"
+      ],
+      "garantie": "1 semaine contre défaut d'usine"
+    }
+  ],
+  "lots": [
+    {
+      "id": "lot-etudiant",
+      "nom": "Lot étudiant",
+      "contenu": "K-Phone S10 + film protecteur posé + carte mémoire 64 Go",
+      "prix": 74000
+    },
+    {
+      "id": "lot-maison",
+      "nom": "Lot maison",
+      "contenu": "Enceinte Boom 8 + chargeur rapide",
+      "prix": 26000
+    }
+  ],
+  "markdown": "---\nid: catalogue\ndomain: produits\ntitle: Catalogue du point de vente\nsplit: true\npriority: 9\nkeywords:\n  - prix\n  - plancher\n  - stock\n  - garantie\n  - telephone\n  - tel\n---\n\nCatalogue du kiosque « Chez Junior Télécoms ». Prix affichés et prix plancher (minimum négociable). NE JAMAIS descendre sous le plancher.\n\n## K-Phone S10 (64 Go, 3 Go RAM)\n- Prix affiché : 68 000 F\n- Prix plancher : 62 000 F\n- Stock : 4\n- Caractéristiques : Écran 6,5 pouces ; Batterie 5 000 mAh : environ deux jours d'usage normal ; 64 Go de mémoire, 3 Go de RAM ; Double SIM, 4G\n- Bénéfices pour le client : Batterie longue pour les jours sans électricité ; Mémoire suffisante pour les cours et les réseaux\n- Garantie : 3 mois au point de vente ; échange sous 7 jours en cas de défaut d'usine\n\n## K-Phone X Pro (128 Go, 6 Go RAM)\n- Prix affiché : 115 000 F\n- Prix plancher : 105 000 F\n- Stock : 2\n- Caractéristiques : Écran 6,7 pouces AMOLED ; 128 Go de mémoire, 6 Go de RAM ; Charge rapide 25 W incluse ; Appareil photo 50 MP\n- Bénéfices pour le client : Fluide pour les applications gourmandes et les jeux ; Photos nettes, charge rapide\n- Garantie : 3 mois au point de vente ; échange sous 7 jours en cas de défaut d'usine\n\n## Powerbank 20 000 mAh\n- Prix affiché : 15 000 F\n- Prix plancher : 12 000 F\n- Stock : 9\n- Caractéristiques : 20 000 mAh, deux sortes USB ; Témoins de charge à 4 points\n- Bénéfices pour le client : Quatre à cinq recharges de téléphone ; Pratique lors des coupures d'électricité\n- Garantie : 2 semaines contre défaut d'usine\n\n## Écouteurs filaires\n- Prix affiché : 3 500 F\n- Prix plancher : 2 500 F\n- Stock : 25\n- Caractéristiques : Filaire jack 3,5 mm ; Micro intégré\n- Bénéfices pour le client : Écouter les cours sans être dérangé\n- Garantie : 1 semaine contre défaut d'usine\n\n## Enceinte Bluetooth Boom 8\n- Prix affiché : 22 000 F\n- Prix plancher : 18 000 F\n- Stock : 3\n- Caractéristiques : Bluetooth, USB, carte mémoire ; Autonomie annoncée : environ 6 heures\n- Bénéfices pour le client : Son fort pour la boutique ou la maison\n- Garantie : 2 semaines contre défaut d'usine\n\n## Chargeur rapide 25 W\n- Prix affiché : 6 000 F\n- Prix plancher : 4 500 F\n- Stock : 12\n- Caractéristiques : Charge rapide 25 W, câble USB-C fourni\n- Bénéfices pour le client : Recharge le téléphone en environ une heure sur les modèles compatibles\n- Garantie : 1 semaine contre défaut d'usine\n\n## Film protecteur (posé)\n- Prix affiché : 1 500 F\n- Prix plancher : 1 000 F\n- Stock : 40\n- Caractéristiques : Film trempé posé sur place\n- Bénéfices pour le client : Protège l'écran dès le premier jour\n- Garantie : Reposé gratuitement si des bulles dans les 3 jours\n\n## Carte mémoire 64 Go\n- Prix affiché : 8 000 F\n- Prix plancher : 6 000 F\n- Stock : 15\n- Caractéristiques : microSDXC 64 Go avec adaptateur\n- Bénéfices pour le client : Plus de place pour les cours et les photos\n- Garantie : 1 semaine contre défaut d'usine\n\n## Lots (bundles)\n- Lot étudiant : K-Phone S10 + film protecteur posé + carte mémoire 64 Go → 74 000 F\n- Lot maison : Enceinte Boom 8 + chargeur rapide → 26 000 F\n"
+}

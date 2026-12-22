@@ -27,7 +27,7 @@ export function createGateway(options = {}) {
 export class Kortex {
   static async create({ roleDir, gateway, registry, critic = process.env.KORTEX_CRITIC === '1', minIntervalMs = 1200, maxRepairs = 2, logger = null } = {}) {
     if (!roleDir) throw new Error('roleDir requis : dossier du rôle (contient role.json)');
-    const resolvedDir = path.isAbsolute(roleDir) ? roleDir : path.join(here, '..', 'roles', roleDir);
+    const resolvedDir = path.isAbsolute(roleDir) ? roleDir : path.join(here, 'roles', roleDir);
     const gw = gateway ?? createGateway({ minIntervalMs });
     const reg = registry ?? createRegistry();
     const supervisor = new Supervisor({ gateway: gw, registry: reg, critic });

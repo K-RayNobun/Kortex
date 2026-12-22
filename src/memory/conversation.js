@@ -1,5 +1,8 @@
 // Mémoire de la conversation (court terme) et fiche client (long terme) d'une session.
 
+import fs from 'node:fs';
+import path from 'node:path';
+
 const clip = (text, maxChars) => (text.length <= maxChars ? text : `${text.slice(0, maxChars)}…`);
 
 export class ConversationMemory {
@@ -67,7 +70,6 @@ export class Session {
   }
 
   static load(file) {
-    const fs = require('node:fs');
     if (!fs.existsSync(file)) return new Session();
     const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
     const session = new Session({ id: saved.id, profile: new ProfileMemory(saved.profile?.data) });
@@ -76,7 +78,6 @@ export class Session {
   }
 
   save(file) {
-    const fs = require('node:fs');
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, JSON.stringify({ id: this.id, conversation: { messages: this.conversation.messages }, profile: this.profile.toJSON() }, null, 2));
   }

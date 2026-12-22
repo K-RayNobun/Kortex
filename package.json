@@ -10,7 +10,7 @@
   "scripts": {
     "start": "node bin/kortex chat",
     "chat": "node bin/kortex chat",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "demo": "node bin/kortex demo"
   },
   "dependencies": {

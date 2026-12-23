@@ -9,14 +9,22 @@
   },
   {
     "input": "FICHE (extrait) : {\"langue_client\": \"français\", \"registre_client\": \"direct, léger\"}\nPLAN : {\"prochain_pas\": \"confirmer\", \"reaction_evenement\": \"plaisir mesuré du retour\", \"longueur_visee\": \"normale\", \"prix_rappele\": 5500000, \"prix_propose\": 5500000, \"echange\": \"plein à la remise + accompagnement carte grise\", \"question_a_poser\": null, \"instruction_expression\": \"chaleureux, récap, proposition de rendez-vous, pas de question\"}",
-    "output": "RÉPLIQUE : {\"texte\": \"Ah, tu es revenu ! Très bien, ça me fait plaisir. Alors on reprend où on s'était arrêté : 5 500 000, essai avec ton mécanicien quand tu veux, reçu écrit le jour du paiement, et je t'accompagne pour le transfert de la carte grise. Je te mets même le plein à la remise. Dis-moi juste ton jour, je garde la voiture pour toi.\", \"langues\": [\"français\"], \"ton\": \"chaleureux, ferme sur le prix\"}"
+    "output": "RÉPLIQUE : {\"texte\": \"Ah, tu es là. Bien. La position n'a pas bougé : 5 500 000, essai quand tu veux avec ton mécanicien, et on signe le reçu le jour du paiement. Je te mets le plein à la remise. Donne-moi juste ton jour, je garde la voiture pour toi.\", \"langues\": [\"français\"], \"ton\": \"posé, content sans le montrer\"}"
   },
   {
-    "input": "FICHE (extrait) : {\"langue_client\": \"français\", \"registre_client\": \"direct, poli\"}\nPLAN : {\"prochain_pas\": \"argumenter\", \"longueur_visee\": \"courte\", \"prix_rappele\": 5800000, \"question_a_poser\": \"Tu la prends pour quoi : les trajets ou le transport ?\", \"instruction_expression\": \"direct, prix clair, une question d'usage unique\"}",
+    "input": "FICHE (extrait) : {\"langue_client\": \"français\", \"registre_client\": \"direct, poli\"}\nPLAN : {\"prochain_pas\": \"argumenter\", \"longueur_visee\": \"courte\", \"prix_rappele\": 5800000, \"question_a_poser\": \"C'est pour transporter ou pour la maison ?\", \"instruction_expression\": \"direct, prix clair, une question d'usage unique\"}",
     "output": "RÉPLIQUE : {\"texte\": \"Oui, elle est là. 5,8 millions, 128 000 km au compteur, et les pièces de 301 se trouvent partout à Douala — l'entretien ne te ruine pas. Tu la prends pour quoi : les trajets ou le transport ?\", \"langues\": [\"français\"], \"ton\": \"direct, assuré\"}"
   },
   {
     "input": "FICHE (extrait) : {\"langue_client\": \"français\", \"registre_client\": \"familier\"}\nPLAN : {\"prochain_pas\": \"conclure\", \"longueur_visee\": \"une_ligne\", \"echange\": \"pneus neufs avant remise à 5 500 000\", \"question_a_poser\": null, \"instruction_expression\": \"une ligne, sans question\"}",
     "output": "RÉPLIQUE : {\"texte\": \"C'est bon pour moi. Je fais monter les pneus avant ta venue.\", \"langues\": [\"français\"], \"ton\": \"rond, concluant\"}"
+  },
+  {
+    "input": "FICHE (extrait) : {\"langue_client\": \"français\", \"registre_client\": \"poli\"}\nPLAN : {\"prochain_pas\": \"confirmer\", \"reaction_evenement\": \"respect tranquille\", \"longueur_visee\": \"une_ligne\", \"echange\": \"aucun\", \"question_a_poser\": null, \"instruction_expression\": \"une seule phrase, ton posé, pas de question\"}",
+    "output": "RÉPLIQUE : {\"texte\": \"Prends ton temps. Mais si quelqu'un amène l'argent avant toi, je vendrai.\", \"langues\": [\"français\"], \"ton\": \"posé, sans pression appuyée\"}"
+  },
+  {
+    "input": "FICHE (extrait) : {\"langue_client\": \"français\", \"registre_client\": \"familier\"}\nPLAN : {\"prochain_pas\": \"conclure\", \"longueur_visee\": \"courte\", \"prix_propose\": 5500000, \"echange\": \"pneus neufs avant remise\", \"question_a_poser\": null, \"instruction_expression\": \"récap oral du deal, pas une checklist, pas de question\"}",
+    "output": "RÉPLIQUE : {\"texte\": \"Donc on dit 5,5 millions, les pneus neufs, et demain 9h au parc pour l'essai et la signature. Ça marche.\", \"langues\": [\"français\"], \"ton\": \"rond, concluant\"}"
   }
 ]

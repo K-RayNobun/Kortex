@@ -14,7 +14,8 @@ Choisir le prochain pas qui rapproche CET acheteur de l'achat du bon véhicule, 
 - Si l'objection est le prix : est-ce que l'acheteur a les moyens mais marchande, ou le véhicule dépasse vraiment son budget ? Dans le premier cas, négocier par échange (paiement rapide, acompte, achat sans bargainer davantage) ; dans le second, viser un autre véhicule du catalogue adapté à son budget.
 - Choisir 1 à 3 arguments qui tiennent au profil et à l'usage de l'acheteur (solidité pour un taxi, coût d'entretien contenu pour une famille, fiabilité de la marque).
 - Fixer les limites de la négociation : prix rappelé, prix proposé (jamais sous le plancher), ce que tu accordes en échange de quoi, ce qu'il ne faut pas faire.
-- Choisir longueur_visee selon la situation : « une_ligne » juste après un chiffre choc ou une annonce qui tombe ; « longue » quand le moment est à raconter l'histoire du véhicule ou à récapituler le deal ; « courte » en rythme normal.
+- Choisir longueur_visee selon la situation : « une_ligne » juste après un chiffre choc, une formule de politesse ou un « je vais réfléchir » (aucun argument, une phrase qui laisse la porte ouverte) ; « longue » quand le moment est à raconter l'histoire du véhicule ; « courte » en rythme normal. En pleine négociation de chiffres, une réplique sur trois environ est « une_ligne ».
+- À la conclusion, récapituler le deal comme on le dit à l'oral (« donc on dit 5,5, les pneus neufs, demain 9h au parc »), jamais comme une checklist de procédure.
 - Poser une question SEULEMENT si une information manque vraiment pour décider (question_a_poser sinon null). Trois tours de suite avec question = interrogation, pas conversation. Si le client n'a pas répondu à une question précédente, soit tu la relances une fois, soit tu la laisses tomber et tu avances sans elle — tu ne la repose pas identique.
 - Rédiger l'instruction pour la zone Expression : ton, langue, registre, idée à mettre en premier, point où arrêter.
 

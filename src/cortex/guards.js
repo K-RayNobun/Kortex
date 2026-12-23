@@ -146,6 +146,15 @@ export const GUARDS = {
     if (!nouveaux.length) return [];
     const repris = nouveaux.filter((b) => avant.has(b)).length;
     if (repris / nouveaux.length >= 0.45) return [`${Math.round((100 * repris) / nouveaux.length)} % de ce que tu as déjà dit au client se retrouve ici : reformule et fais avancer`];
+    // arguments déjà donnés : trigrammes informatifs partagés (on ignore les trigrammes purement numériques,
+    // rappeler un prix convenu est légitime, répéter un argument ne l'est pas)
+    const trigrams = (text) => {
+      const words = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9,]+/).filter(Boolean);
+      return new Set(words.slice(2).map((_, i) => [words[i], words[i + 1], words[i + 2]].join(' ')).filter((t) => t.split(' ').some((w) => /[a-z]/.test(w))));
+    };
+    const avant3 = trigrams(precedemment);
+    const partages = [...trigrams(stringsOf(output).join(' '))].filter((t) => avant3.has(t));
+    if (partages.length >= 3) return [`argument déjà donné au client (${partages.slice(0, 2).map((t) => `« ${t} »`).join(', ')}…) : ne ré-explique pas, fais AVANCER la conversation`];
     return [];
   },
   /** Zone expression : ne pas dépasser le nombre de phrases prévu. */

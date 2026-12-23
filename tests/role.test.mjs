@@ -111,6 +111,10 @@ test('gardes auto : seuil de prix complet, secret interne (plancher jamais prono
   assert.deepEqual(GUARDS.pas_sous_plancher({ texte: 'acompte de 300 000 F aujourd’hui' }, { artifacts: { strategie: plan }, params: { seuil: 1000000 } }), []);
   assert.equal(GUARDS.pas_sous_plancher({ texte: 'je te la laisse à 5 400 000 F' }, { artifacts: { strategie: plan }, params: { seuil: 1000000 } }).length, 1);
   assert.equal(GUARDS.secret_interne({ texte: 'c’est en dessous de notre plancher' }, {}).length, 1);
+  // question_alternance : les répliques précédentes arrivent enveloppées de guillemets français
+  const guil = { inputs: { extra: { dernieres_repliques: '« Tu veux qu’on fasse l’essai ensemble après ? »' } } };
+  assert.equal(GUARDS.question_alternance({ texte: 'On signe quand tu arrives ?' }, guil).length, 1);
+  assert.equal(GUARDS.question_alternance({ texte: 'Parfait. Je garde la voiture pour toi.' }, guil).length, 0);
   assert.deepEqual(GUARDS.secret_interne({ texte: '5 600 000 F, c’est mon dernier prix' }, {}), []);
   const paramsAuto = { prixConnus: [5800000, 5500000], fourchettes: [[5500000, 5800000]] };
   assert.deepEqual(GUARDS.montants_du_catalogue({ texte: 'acompte de 300 000 F' }, { params: paramsAuto, artifacts: { strategie: { echange: 'acompte de 300 000 F' } } }), []);

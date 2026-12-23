@@ -58,7 +58,7 @@ export class Kortex {
     // 3. Dispatch dans les zones, chacune avec SON contexte, sous supervision.
     // La zone Expression ne voit pas la conversation, mais doit se souvenir de SA propre voix :
     // le Super Conscient lui transmet ses dernières répliques (et rien d'autre).
-    const dernieres = session.conversation.messages.filter((m) => m.role === 'assistant').slice(-3).map((m) => `« ${m.content} »`).join('\n');
+    const dernieres = session.conversation.messages.filter((m) => m.role === 'assistant').slice(-6).map((m) => `« ${m.content} »`).join('\n');
     const extras = { transcript, fiche_client: session.profile.render(), dernieres_repliques: dernieres || null };
     const run = await this.role.pipeline.run({ brief, extras, memory: this.role.memory, intake: lecture, registry: this.registry, gateway: this.gateway, supervisor: this.supervisor, trace: collect ? calls : null, userMessage, defaultBudgetTokens: budgetTokens });
     const { artifacts } = run;

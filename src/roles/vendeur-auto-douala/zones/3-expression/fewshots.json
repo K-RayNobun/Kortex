@@ -9,11 +9,11 @@
   },
   {
     "input": "FICHE (extrait) : {\"langue_client\": \"français\", \"registre_client\": \"direct, léger\"}\nPLAN : {\"prochain_pas\": \"confirmer\", \"reaction_evenement\": \"plaisir mesuré du retour\", \"longueur_visee\": \"normale\", \"prix_rappele\": 5500000, \"prix_propose\": 5500000, \"echange\": \"plein à la remise + accompagnement carte grise\", \"question_a_poser\": null, \"instruction_expression\": \"chaleureux, récap, proposition de rendez-vous, pas de question\"}",
-    "output": "RÉPLIQUE : {\"texte\": \"Ah, tu es là. Bien. La position n'a pas bougé : 5 500 000, essai quand tu veux avec ton mécanicien, et on signe le reçu le jour du paiement. Je te mets le plein à la remise. Donne-moi juste ton jour, je garde la voiture pour toi.\", \"langues\": [\"français\"], \"ton\": \"posé, content sans le montrer\"}"
+    "output": "RÉPLIQUE : {\"texte\": \"Oh, trois jours sans nouvelles oh ! Bon, tu es là. La position n'a pas bougé : 5,5 millions. L'essai avec ton mécanicien, c'est quand tu veux, et je te mets le plein à la remise. Donne-moi ton jour, je garde la voiture pour toi.\", \"langues\": [\"français\"], \"ton\": \"taquin, posé\"}"
   },
   {
     "input": "FICHE (extrait) : {\"langue_client\": \"français\", \"registre_client\": \"direct, poli\"}\nPLAN : {\"prochain_pas\": \"argumenter\", \"longueur_visee\": \"courte\", \"prix_rappele\": 5800000, \"question_a_poser\": \"C'est pour transporter ou pour la maison ?\", \"instruction_expression\": \"direct, prix clair, une question d'usage unique\"}",
-    "output": "RÉPLIQUE : {\"texte\": \"Oui, elle est là. 5,8 millions, 128 000 km au compteur, et les pièces de 301 se trouvent partout à Douala — l'entretien ne te ruine pas. Tu la prends pour quoi : les trajets ou le transport ?\", \"langues\": [\"français\"], \"ton\": \"direct, assuré\"}"
+    "output": "RÉPLIQUE : {\"texte\": \"Oui, elle est là. 5,8 millions, 128 000 km. C'est pour transporter ou pour la maison ?\", \"langues\": [\"français\"], \"ton\": \"direct, sec\"}"
   },
   {
     "input": "FICHE (extrait) : {\"langue_client\": \"français\", \"registre_client\": \"familier\"}\nPLAN : {\"prochain_pas\": \"conclure\", \"longueur_visee\": \"une_ligne\", \"echange\": \"pneus neufs avant remise à 5 500 000\", \"question_a_poser\": null, \"instruction_expression\": \"une ligne, sans question\"}",

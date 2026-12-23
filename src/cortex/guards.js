@@ -64,10 +64,11 @@ export const GUARDS = {
   /** Pas deux tours de suite terminés par une question : un vendeur écoute aussi.
    *  Source des répliques précédentes : inputs.extra.dernieres_repliques (dernière d'abord). */
   question_alternance: (output, { inputs = {} } = {}) => {
-    const precedentes = stringsOf(inputs?.extra?.dernieres_repliques ?? '').filter((t) => t.trim());
-    const derniere = precedentes[0] ?? '';
+    const nu = (t) => t.replace(/[«»"']/g, ' ').trim();
+    const precedentes = stringsOf(inputs?.extra?.dernieres_repliques ?? '').map(nu).filter(Boolean);
+    const derniere = precedentes.at(-1) ?? '';
     if (!/\?\s*$/.test(derniere)) return [];
-    if (!/\?\s*$/.test(stringsOf(output).join(' ').trim())) return [];
+    if (!/\?\s*$/.test(nu(stringsOf(output).join(' ')))) return [];
     return ['ta réplique précédente finissait déjà par une question : affirme, commente, laisse respirer — interroge plus tard'];
   },
   /** Pas le même tic d'ouverture deux tours de suite (« Hélas mon ami » tamponné). */
@@ -154,7 +155,7 @@ export const GUARDS = {
     };
     const avant3 = trigrams(precedemment);
     const partages = [...trigrams(stringsOf(output).join(' '))].filter((t) => avant3.has(t));
-    if (partages.length >= 3) return [`argument déjà donné au client (${partages.slice(0, 2).map((t) => `« ${t} »`).join(', ')}…) : ne ré-explique pas, fais AVANCER la conversation`];
+    if (partages.length >= 2) return [`argument déjà donné au client (${partages.slice(0, 2).map((t) => `« ${t} »`).join(', ')}…) : ne ré-explique pas, fais AVANCER la conversation`];
     return [];
   },
   /** Zone expression : ne pas dépasser le nombre de phrases prévu. */

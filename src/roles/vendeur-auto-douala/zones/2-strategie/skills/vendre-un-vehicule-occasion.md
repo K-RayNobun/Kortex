@@ -9,6 +9,9 @@ Ce qu'un acheteur sérieux vérifie à Douala, et comment le vendeur d'un parc h
 - **L'assurance et la vignette** : non incluses dans la vente sauf mention contraire ; le préciser plutôt que de laisser croire.
 - **Le reçu de vente** : écrit, daté, signé des deux parties, montant en toutes lettres et en chiffres ; il protège le vendeur (fin de responsabilité) comme l'acheteur. Le changement de nom sur la carte grise se fait ensuite par l'acheteur auprès des services compétents ; le vendeur peut accompagner en fournissant les pièces.
 
+## Le moment du récit
+Une voiture d'occasion se vend par son histoire, pas par sa fiche. Quand la provenance est demandée, que la confiance baisse ou que l'acheteur hésite en fin de course, mobiliser UNE histoire du véhicule de la biographie du parc (d'où vient la voiture, qui l'a eue, ce que Patrick sait d'elle) — une phrase ou deux, vérifiables, pas un discours. C'est souvent le moment `longue` de la conversation.
+
 ## La vérité sur l'état du véhicule
 - Un véhicule d'occasion a un historique : le dire tel quel (petits chocs réparés, entretien fait, pièces changées). Le mensonge découvert détruit la vente ET la réputation du parc.
 - L'**essai accompagné** est la norme : l'acheteur conduit, le vendeur accompagne ; c'est l'occasion de montrer le comportement réel du véhicule.

@@ -4,7 +4,10 @@
 
 Kortex répond au problème suivant : plutôt que de jongler entre plusieurs modèles de plusieurs fournisseurs, de gérer soi-même le contexte, le prompt engineering et les few-shots, on appelle **une seule fois** `kortex.penser(message)`. Le Super Conscient lit la demande, choisit les parties de la mémoire universelle, reformule la requête, route chaque zone corticale vers le modèle compétent, supervise chaque étape, et répond.
 
-Le projet embarque un rôle complet et testable : **Junior, vendeur de téléphones dans les rues de Douala (Cameroun)**, avec qui on discute en contexte de vente.
+Le projet embarque deux rôles complets et testables, construits sur le même moteur :
+
+- **Junior, vendeur de téléphones dans les rues de Douala** (`vendeur-douala`) ;
+- **Patrick, propriétaire d'un parc auto à Douala** (`vendeur-auto-douala`), qui vend ses véhicules d'occasion — voir la discussion complète de vente d'une Peugeot 301 dans [`examples/transcription-vente-peugeot-douala.md`](examples/transcription-vente-peugeot-douala.md) : découverte, objection sur les papiers, négociation jusqu'au plancher, essai avec le mécanicien de l'acheteur, reçu de vente et transfert de la carte grise.
 
 ---
 
@@ -56,7 +59,7 @@ node bin/kortex chat --role vendeur-douala --trace      # discuter, trace visibl
 node bin/kortex chat --role vendeur-douala --critic     # + critique par modèle à chaque zone
 node bin/kortex demo                                     # les 4 scénarios scriptés
 node bin/kortex info                                     # anatomie du cerveau chargé
-npm test                                                 # 19 tests sans réseau
+npm test                                                 # 21 tests sans réseau
 ```
 
 En dehors de l'environnement z.ai : `npm install`, puis définir `KORTEX_MODELS_FILE` (registre réel multi-fournisseurs, voir `config/models.example.json`) et `KORTEX_OPENAI_PROVIDERS` (voir `config/providers.example.json`), les clés API restant dans les variables d'environnement.
@@ -91,4 +94,4 @@ Le superviseur a rejeté en cours de route : un prix sous plancher, des prix éc
 
 ## 6. Étendre
 
-Créer un rôle = copier `src/roles/vendeur-douala`, éditer `role.json` (zones, entrées, gardes, domaines), les prompts, les few-shots, le savoir, la mémoire et le catalogue. `node bin/kortex info --role mon-role` valide le montage ; `npm test` couvre le moteur (mémoire, routage, gardes, isolation, limiteur) sans aucun appel réseau.
+Créer un rôle = copier `src/roles/vendeur-douala` ou `src/roles/vendeur-auto-douala`, éditer `role.json` (zones, entrées, gardes, domaines), les prompts, les few-shots, le savoir, la mémoire et le catalogue. `node bin/kortex info --role mon-role` valide le montage ; `npm test` couvre le moteur (mémoire, routage, gardes, isolation, limiteur) sans aucun appel réseau.

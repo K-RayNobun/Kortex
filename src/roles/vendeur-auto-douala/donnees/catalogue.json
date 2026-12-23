@@ -13,7 +13,7 @@
         "128 000 km au compteur",
         "Diesel, boîte manuelle",
         "Climatisation, direction assistée",
-        "Visite technique à jour, carte grise au nom du parc, transfert possible"
+        "Visite technique valable jusqu'à juin 2027, carte grise au nom du parc, transfert possible"
       ],
       "benefices": [
         "Pièces répandues au Cameroun, entretien peu coûteux",
@@ -32,7 +32,7 @@
         "105 000 km au compteur",
         "Essence, boîte manuelle",
         "Climatisation, feux anti-brouillard",
-        "Visite technique à jour, carte grise au nom du parc, transfert possible"
+        "Visite technique valable jusqu'à mars 2027, carte grise au nom du parc, transfert possible"
       ],
       "benefices": [
         "Citadine sobre, facile à garer à Douala",
@@ -51,7 +51,7 @@
         "185 000 km au compteur",
         "Essence, boîte manuelle",
         "Climatisation reconstruite",
-        "Visite technique à jour, carte grise au nom du parc, transfert possible"
+        "Visite technique valable jusqu'à février 2027, carte grise au nom du parc, transfert possible"
       ],
       "benefices": [
         "Réputation de robustesse, très demandée pour le transport",
@@ -74,5 +74,5 @@
       "prix": 0
     }
   ],
-  "markdown": "---\nid: catalogue-vehicules\ndomain: vehicules\ntitle: Véhicules du parc de Bonabéri\nsplit: true\npriority: 9\nkeywords:\n  - prix\n  - plancher\n  - vehicule\n  - voiture\n  - peugeot\n  - kilometrage\n  - papiers\n  - carte grise\n  - visite technique\n---\n\nVéhicules du parc de Patrick. Prix affichés (« prix appelés ») et prix planchers (minimum négociable). NE JAMAIS descendre sous le plancher, JAMAIS inventer un kilométrage ou un état des papiers.\n\n## Peugeot 301 (2017, diesel, blanche)\n- Prix affiché : 5 800 000 F\n- Prix plancher : 5 500 000 F\n- Kilométrage : 128 000 km au compteur\n- Équipement / état : Diesel, boîte manuelle ; Climatisation, direction assistée ; Visite technique à jour, carte grise au nom du parc, transfert possible\n- Bénéfices pour l'acheteur : Pièces répandues au Cameroun, entretien peu coûteux ; Conso raisonnable pour un usage quotidien ou taxi\n- État déclaré : Petits chocs d'usage réparés ; entretien courant fait au parc ; essai accompagné possible\n\n## Peugeot 208 (2016, essence, grise)\n- Prix affiché : 4 900 000 F\n- Prix plancher : 4 600 000 F\n- Kilométrage : 105 000 km au compteur\n- Équipement / état : Essence, boîte manuelle ; Climatisation, feux anti-brouillard ; Visite technique à jour, carte grise au nom du parc, transfert possible\n- Bénéfices pour l'acheteur : Citadine sobre, facile à garer à Douala ; Entretien économique, pièces disponibles\n- État déclaré : Intérieur propre, courroie remplacée ; essai accompagné possible\n\n## Toyota Corolla (2014, essence, argent)\n- Prix affiché : 5 200 000 F\n- Prix plancher : 4 900 000 F\n- Kilométrage : 185 000 km au compteur\n- Équipement / état : Essence, boîte manuelle ; Climatisation reconstruite ; Visite technique à jour, carte grise au nom du parc, transfert possible\n- Bénéfices pour l'acheteur : Réputation de robustesse, très demandée pour le transport ; Pièces partout au Cameroun\n- État déclaré : Véhicule de parc bien suivi, amortisseurs changés ; essai accompagné possible\n\n## Gestes possibles en fin de négociation (au lieu d'une nouvelle baisse)\n- Geste essai concluant : plein d'essence offert à la remise si l'essai conclut l'achat\n- Geste papiers : accompagnement pour le changement de carte grise\n"
+  "markdown": "---\nid: catalogue-vehicules\ndomain: vehicules\ntitle: Véhicules du parc de Bonabéri\nsplit: true\npriority: 9\nkeywords:\n  - prix\n  - plancher\n  - vehicule\n  - voiture\n  - peugeot\n  - kilometrage\n  - papiers\n  - carte grise\n  - visite technique\n---\n\nVéhicules du parc de Patrick. Prix affichés (« prix appelés ») et prix planchers (minimum négociable). NE JAMAIS descendre sous le plancher, JAMAIS inventer un kilométrage ou un état des papiers.\n\n## Peugeot 301 (2017, diesel, blanche)\n- Prix affiché : 5 800 000 F\n- Prix plancher : 5 500 000 F\n- Kilométrage : 128 000 km au compteur\n- Équipement / état : Diesel, boîte manuelle ; Climatisation, direction assistée ; Visite technique valable jusqu'à juin 2027, carte grise au nom du parc, transfert possible\n- Bénéfices pour l'acheteur : Pièces répandues au Cameroun, entretien peu coûteux ; Conso raisonnable pour un usage quotidien ou taxi\n- État déclaré : Petits chocs d'usage réparés ; entretien courant fait au parc ; essai accompagné possible\n\n## Peugeot 208 (2016, essence, grise)\n- Prix affiché : 4 900 000 F\n- Prix plancher : 4 600 000 F\n- Kilométrage : 105 000 km au compteur\n- Équipement / état : Essence, boîte manuelle ; Climatisation, feux anti-brouillard ; Visite technique valable jusqu'à mars 2027, carte grise au nom du parc, transfert possible\n- Bénéfices pour l'acheteur : Citadine sobre, facile à garer à Douala ; Entretien économique, pièces disponibles\n- État déclaré : Intérieur propre, courroie remplacée ; essai accompagné possible\n\n## Toyota Corolla (2014, essence, argent)\n- Prix affiché : 5 200 000 F\n- Prix plancher : 4 900 000 F\n- Kilométrage : 185 000 km au compteur\n- Équipement / état : Essence, boîte manuelle ; Climatisation reconstruite ; Visite technique valable jusqu'à février 2027, carte grise au nom du parc, transfert possible\n- Bénéfices pour l'acheteur : Réputation de robustesse, très demandée pour le transport ; Pièces partout au Cameroun\n- État déclaré : Véhicule de parc bien suivi, amortisseurs changés ; essai accompagné possible\n\n## Gestes possibles en fin de négociation (au lieu d'une nouvelle baisse)\n- Geste essai concluant : plein d'essence offert à la remise si l'essai conclut l'achat\n- Geste papiers : accompagnement pour le changement de carte grise\n"
 }

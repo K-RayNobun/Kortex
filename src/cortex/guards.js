@@ -49,13 +49,24 @@ export const GUARDS = {
     }
     return [];
   },
-  /** Zone expression : aucun montant prononcé sous le plancher fixé par la stratégie. */
-  pas_sous_plancher: (output, { artifacts = {} } = {}) => {
+  /** Zone expression : aucun PRIX COMPLET prononcé sous le plancher fixé par la stratégie.
+   *  Sont admis (params.seuil, et par défaut tout montant) : les montants partiels d'une vente
+   *  (acompte, baisse, plein) et les montants que le CLIENT a lui-même prononcés. */
+  pas_sous_plancher: (output, { artifacts = {}, brief = '', params = {} } = {}) => {
     const plan = artifacts.strategie;
     if (!plan || typeof plan.prix_plancher !== 'number') return [];
+    const seuil = Number.isFinite(params.seuil) ? params.seuil : 0;
+    const duClient = new Set(amountsIn(`${brief} ${JSON.stringify(artifacts.comprehension ?? {})}`));
     const texte = stringsOf(output).join(' ');
-    const bas = amountsIn(texte).filter((amount) => amount < plan.prix_plancher);
-    return bas.length ? [`montant(s) prononcé(s) sous le plancher : ${bas.join(', ')} F (plancher ${plan.prix_plancher} F)`] : [];
+    const bas = amountsIn(texte).filter((amount) => amount < plan.prix_plancher && amount >= seuil && !duClient.has(amount));
+    return bas.length ? [`prix complet sous le plancher : ${bas.join(', ')} F (plancher ${plan.prix_plancher} F)`] : [];
+  },
+  /** Le vendeur ne révèle jamais ses limites internes (plancher, marge) : elles se disent « dernier prix ». */
+  secret_interne: (output, { params = {} } = {}) => {
+    const mots = params.mots ?? ['plancher', 'marge', 'coût de revient', 'catalogue'];
+    const haystack = stringsOf(output).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const hits = mots.filter((m) => haystack.includes(m.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()));
+    return hits.length ? [`limite interne révélée au client : « ${hits.join(' », « ')} » — parle de « dernier prix » à la place`] : [];
   },
   /** Aucune tournure d'assistant virtuel dans ce qui est dit au client. */
   sans_air_d_ia: (output) => {
@@ -85,7 +96,7 @@ export const GUARDS = {
     // Sont aussi admis les montants que le CLIENT a lui-même prononcés (son budget, une offre) :
     // les répéter n'est pas un prix du vendeur.
     const { brief = '', artifacts = {} } = ctx ?? {};
-    const duClient = new Set(amountsIn(`${brief} ${JSON.stringify(artifacts.comprehension ?? {})}`));
+    const duClient = new Set(amountsIn(`${brief} ${JSON.stringify(artifacts.comprehension ?? {})} ${JSON.stringify(artifacts.strategie ?? {})}`));
     const autorise = (amount) => known.has(amount) || duClient.has(amount) || fourchettes.some(([b, h]) => amount >= b && amount <= h);
     const inconnus = amountsIn(stringsOf(output).join(' ')).filter((amount) => !autorise(amount));
     return inconnus.length ? [`montant(s) hors catalogue et hors plan : ${inconnus.join(', ')} F`] : [];

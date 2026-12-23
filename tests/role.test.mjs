@@ -104,6 +104,31 @@ test('gardes : prix plancher, montants hors catalogue, tournures IA, longueur, q
   assert.deepEqual(GUARDS.montants_du_catalogue({ texte: 'Tu as dit 50 000 F, on peut partir de là.' }, { params, brief: 'Demande brute du client : « je peux donner 50 000 F »' }), []);
 });
 
+test('gardes auto : seuil de prix complet, secret interne (plancher jamais prononcé)', () => {
+  const plan = { prochain_pas: 'negocier', prix_plancher: 5500000 };
+  const ctx = { artifacts: { strategie: plan, comprehension: { budget: '5 200 000 F' } }, brief: 'Client : « je peux donner 5 200 000 F »', params: { seuuil: 1000000 } };
+  assert.deepEqual(GUARDS.pas_sous_plancher({ texte: '5 200 000 F, c’est ton dernier mot ?' }, { ...ctx, params: { seuil: 1000000 } }), []);
+  assert.deepEqual(GUARDS.pas_sous_plancher({ texte: 'acompte de 300 000 F aujourd’hui' }, { artifacts: { strategie: plan }, params: { seuil: 1000000 } }), []);
+  assert.equal(GUARDS.pas_sous_plancher({ texte: 'je te la laisse à 5 400 000 F' }, { artifacts: { strategie: plan }, params: { seuil: 1000000 } }).length, 1);
+  assert.equal(GUARDS.secret_interne({ texte: 'c’est en dessous de notre plancher' }, {}).length, 1);
+  assert.deepEqual(GUARDS.secret_interne({ texte: '5 600 000 F, c’est mon dernier prix' }, {}), []);
+  const paramsAuto = { prixConnus: [5800000, 5500000], fourchettes: [[5500000, 5800000]] };
+  assert.deepEqual(GUARDS.montants_du_catalogue({ texte: 'acompte de 300 000 F' }, { params: paramsAuto, artifacts: { strategie: { echange: 'acompte de 300 000 F' } } }), []);
+  assert.equal(GUARDS.montants_du_catalogue({ texte: 'elle est à 5 350 000 F' }, { params: paramsAuto, artifacts: {} }).length, 1);
+});
+
+test('rôle auto : chargement, 3 zones, catalogue véhicules et gardes armées', async () => {
+  const kortex = await Kortex.create({ roleDir: 'vendeur-auto-douala', gateway, registry: (await import('../src/llm/registry.js')).ModelRegistry.load(entry) });
+  assert.equal(kortex.role.id, 'vendeur-auto-douala');
+  assert.deepEqual(kortex.role.zones.map((z) => z.id), ['comprehension', 'strategie', 'expression']);
+  const guardParams = kortex.role.zones[2].guardParams;
+  assert.equal(guardParams.pas_sous_plancher.seuil, 1000000);
+  assert.ok(kortex.role.zones[2].def.guards.includes('secret_interne'));
+  assert.ok(guardParams.montants_du_catalogue.prixConnus.includes(5800000));
+  assert.ok(!guardParams.montants_du_catalogue.prixConnus.includes(0));
+  assert.ok(kortex.role.memory.select({ query: 'peugeot 301 visite technique', domains: ['vehicules'], budgetTokens: 3000 }).sections.length >= 1);
+});
+
 test('superviseur : contrat incomplet → rejet ; sortie saine → acceptation sans critique', async () => {
   const kortex = await load();
   const zone = kortex.role.zones[1];

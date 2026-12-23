@@ -61,6 +61,26 @@ export const GUARDS = {
     const bas = amountsIn(texte).filter((amount) => amount < plan.prix_plancher && amount >= seuil && !duClient.has(amount));
     return bas.length ? [`prix complet sous le plancher : ${bas.join(', ')} F (plancher ${plan.prix_plancher} F)`] : [];
   },
+  /** Pas deux tours de suite terminés par une question : un vendeur écoute aussi.
+   *  Source des répliques précédentes : inputs.extra.dernieres_repliques (dernière d'abord). */
+  question_alternance: (output, { inputs = {} } = {}) => {
+    const precedentes = stringsOf(inputs?.extra?.dernieres_repliques ?? '').filter((t) => t.trim());
+    const derniere = precedentes[0] ?? '';
+    if (!/\?\s*$/.test(derniere)) return [];
+    if (!/\?\s*$/.test(stringsOf(output).join(' ').trim())) return [];
+    return ['ta réplique précédente finissait déjà par une question : affirme, commente, laisse respirer — interroge plus tard'];
+  },
+  /** Pas le même tic d'ouverture deux tours de suite (« Hélas mon ami » tamponné). */
+  vocatif_tic: (output, { inputs = {} } = {}) => {
+    const precedentes = stringsOf(inputs?.extra?.dernieres_repliques ?? '').filter((t) => t.trim());
+    if (!precedentes[0]) return [];
+    const ouverture = (t) => t.trim().split(/\s+/).slice(0, 4).join(' ').toLowerCase();
+    const mots = (t) => new Set(ouverture(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s+/));
+    const avant = mots(precedentes[0]); const maintenant = mots(stringsOf(output).join(' '));
+    const communs = [...maintenant].filter((m) => avant.has(m) && m.length > 2);
+    if (communs.length >= 2) return [`tu ouvres comme ta réplique précédente (${communs.join(' ')}) : varie l'attaque — ou réponds sans formule`];
+    return [];
+  },
   /** Le vendeur ne révèle jamais ses limites internes (plancher, marge) : elles se disent « dernier prix ». */
   secret_interne: (output, { params = {} } = {}) => {
     const mots = params.mots ?? ['plancher', 'marge', 'coût de revient', 'catalogue'];
@@ -96,8 +116,11 @@ export const GUARDS = {
     // Sont aussi admis les montants que le CLIENT a lui-même prononcés (son budget, une offre) :
     // les répéter n'est pas un prix du vendeur.
     const { brief = '', artifacts = {} } = ctx ?? {};
-    const duClient = new Set(amountsIn(`${brief} ${JSON.stringify(artifacts.comprehension ?? {})} ${JSON.stringify(artifacts.strategie ?? {})}`));
-    const autorise = (amount) => known.has(amount) || duClient.has(amount) || fourchettes.some(([b, h]) => amount >= b && amount <= h);
+    const champsMonetaires = ['echange', 'acompte', 'concession', 'prix_propose', 'prix_rappele', 'prix_plancher', 'geste', 'contrepartie'];
+    const plan = artifacts.strategie ?? {};
+    const duPlan = new Set(champsMonetaires.flatMap((c) => amountsIn(String(plan[c] ?? ''))));
+    const duClient = new Set(amountsIn(`${brief} ${JSON.stringify(artifacts.comprehension ?? {})}`));
+    const autorise = (amount) => known.has(amount) || duClient.has(amount) || duPlan.has(amount) || fourchettes.some(([b, h]) => amount >= b && amount <= h);
     const inconnus = amountsIn(stringsOf(output).join(' ')).filter((amount) => !autorise(amount));
     return inconnus.length ? [`montant(s) hors catalogue et hors plan : ${inconnus.join(', ')} F`] : [];
   },

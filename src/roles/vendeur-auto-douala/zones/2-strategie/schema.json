@@ -74,6 +74,19 @@
       "type": "string",
       "minLength": 15,
       "description": "pour la zone Expression : ton, langue, idée en premier, où s'arrêter"
+    },
+    "longueur_visee": {
+      "enum": [
+        "une_ligne",
+        "courte",
+        "normale",
+        "longue"
+      ],
+      "description": "volume visé de la réplique : une_ligne après un choc (chiffre, annonce, silence) ; longue pour raconter l'histoire du véhicule ; par défaut courte"
+    },
+    "reaction_evenement": {
+      "type": "string",
+      "description": "si un évènement vient de se produire (lowball, concurrent invoqué, défaut trouvé par un mécanicien, retour après silence), la réaction humaine à avoir d'abord — émotion, commentaire, contre — avant tout argument, ou « aucune »"
     }
   }
 }

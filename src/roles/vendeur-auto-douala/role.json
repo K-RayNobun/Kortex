@@ -123,7 +123,9 @@
         "question_si_demandee",
         "pas_de_repetition",
         "pas_sous_plancher",
-        "secret_interne"
+        "secret_interne",
+        "question_alternance",
+        "vocatif_tic"
       ],
       "guardParams": {
         "longueur_max": {

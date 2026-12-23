@@ -74,6 +74,14 @@
       "type": "string",
       "minLength": 10,
       "description": "ce que la zone Stratégie doit savoir avant de décider"
+    },
+    "positions_echangees": {
+      "type": "array",
+      "description": "prix et contreparties déjà posés par chacun (ex. « vendeur : 5 700 000 si paiement comptant », « client : 5 200 000 »), du plus ancien au plus récent ; vide si aucun"
+    },
+    "evenement": {
+      "type": "string",
+      "description": "l'évènement qui vient d'arriver, s'il y en a un : lowball, concurrent invoqué, défaut prétendu, retour après silence, acceptation… ou « aucun »"
     }
   }
 }

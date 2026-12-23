@@ -92,8 +92,8 @@ export class Role {
    */
   armCatalogueGuards() {
     const items = [...this.data.catalogue?.items ?? [], ...this.data.catalogue?.lots ?? []];
-    const prixConnus = items.flatMap((i) => [i.prix, i.plancher]).filter(Number.isFinite);
-    const fourchettes = items.filter((i) => Number.isFinite(i.plancher)).map((i) => [i.plancher, i.prix]);
+    const prixConnus = items.flatMap((i) => [i.prix, i.plancher]).filter((v) => Number.isFinite(v) && v > 0);
+    const fourchettes = items.filter((i) => Number.isFinite(i.plancher) && i.plancher > 0 && i.prix > 0).map((i) => [i.plancher, i.prix]);
     for (const zone of this.zones) {
       if ((zone.def.guards ?? []).includes('montants_du_catalogue')) {
         zone.guardParams.montants_du_catalogue = { prixConnus, fourchettes };

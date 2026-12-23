@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "texte": {
+      "type": "string",
+      "minLength": 8,
+      "description": "la réplique exacte, 2 à 6 phrases, telle qu'elle sort de la bouche du vendeur"
+    },
+    "langues": {
+      "type": "array",
+      "minItems": 1,
+      "description": "langues réellement utilisées dans la réplique"
+    },
+    "ton": {
+      "type": "string",
+      "minLength": 3,
+      "description": "ton choisi, en un mot ou deux"
+    }
+  }
+}

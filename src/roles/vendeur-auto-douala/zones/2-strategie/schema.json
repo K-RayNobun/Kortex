@@ -1,0 +1,79 @@
+{
+  "type": "object",
+  "properties": {
+    "prochain_pas": {
+      "enum": [
+        "saluer",
+        "questionner",
+        "confirmer",
+        "rassurer",
+        "argumenter",
+        "negocier",
+        "proposer_bundle",
+        "conclure",
+        "renvoyer"
+      ],
+      "description": "décision principale pour ce tour"
+    },
+    "objectif": {
+      "type": "string",
+      "minLength": 8,
+      "description": "ce que ce tour doit obtenir du client"
+    },
+    "raison": {
+      "type": "string",
+      "minLength": 15,
+      "description": "pourquoi ce pas plutôt qu'un autre, à partir de la fiche de compréhension"
+    },
+    "information_manquante": {
+      "type": "string",
+      "description": "ce qu'on ignore encore et qui change la décision, ou « aucune »"
+    },
+    "question_a_poser": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "question exacte à poser si le pas est questionner/confirmer, sinon null"
+    },
+    "prix_rappele": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "prix affiché du catalogue rappelé au client, sinon null"
+    },
+    "prix_propose": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "montant à proposer si on négocie (≥ plancher), sinon null"
+    },
+    "prix_plancher": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "plancher du produit concerné (catalogue), sinon null"
+    },
+    "echange": {
+      "type": "string",
+      "description": "ce que le vendeur accorde ET ce que le client donne en retour (paiement comptant, lot, achat aujourd'hui), ou « aucun »"
+    },
+    "arguments": {
+      "type": "array",
+      "minItems": 1,
+      "description": "1 à 3 bénéfices concrets pour CE client, chacun une phrase"
+    },
+    "a_ne_pas_faire": {
+      "type": "array",
+      "description": "0 à 3 pièges à éviter dans ce tour"
+    },
+    "instruction_expression": {
+      "type": "string",
+      "minLength": 15,
+      "description": "pour la zone Expression : ton, langue, idée en premier, où s'arrêter"
+    }
+  }
+}

@@ -4,10 +4,12 @@
 
 Kortex répond au problème suivant : plutôt que de jongler entre plusieurs modèles de plusieurs fournisseurs, de gérer soi-même le contexte, le prompt engineering et les few-shots, on appelle **une seule fois** `kortex.penser(message)`. Le Super Conscient lit la demande, choisit les parties de la mémoire universelle, reformule la requête, route chaque zone corticale vers le modèle compétent, supervise chaque étape, et répond.
 
+Le projet suit une boucle « produire → évaluer sévèrement → corriger le pire défaut → reproduire », mesurée par un juge LLM impitoyable et des métriques déterministes (`scripts/eval-auto.mjs` dans l'environnement de développement). Sur le scénario adversarial de vente de la Peugeot 301, la trajectoire est : baseline 5,9 → 7,9 → 8,0 → 8,5/10 (rapport complet dans `examples/` et `download/`).
+
 Le projet embarque deux rôles complets et testables, construits sur le même moteur :
 
 - **Junior, vendeur de téléphones dans les rues de Douala** (`vendeur-douala`) ;
-- **Patrick, propriétaire d'un parc auto à Douala** (`vendeur-auto-douala`), qui vend ses véhicules d'occasion — voir la discussion complète de vente d'une Peugeot 301 dans [`examples/transcription-vente-peugeot-douala.md`](examples/transcription-vente-peugeot-douala.md) : découverte, objection sur les papiers, négociation jusqu'au plancher, essai avec le mécanicien de l'acheteur, reçu de vente et transfert de la carte grise.
+- **Patrick, propriétaire d'un parc auto à Douala** (`vendeur-auto-douala`), qui vend ses véhicules d'occasion — voir la discussion complète de vente d'une Peugeot 301 dans [`examples/transcription-vente-peugeot-douala.md`](examples/transcription-vente-peugeot-douala.md) puis la version itérée [`examples/transcription-vente-peugeot-douala-v2.md`](examples/transcription-vente-peugeot-douala-v2.md) : découverte, objection sur les papiers, négociation jusqu'au plancher, essai avec le mécanicien de l'acheteur, reçu de vente et transfert de la carte grise.
 
 ---
 
